@@ -10,15 +10,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <!-- Ambient animated gradient sky, drifting clouds, bubbles & twinkling sparkles -->
+  <!-- Ambient animated gradient sky, orbs & twinkling sparkles -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="sky-mesh"></div>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
+    <span class="bg-sparkle s1">✦</span>
+    <span class="bg-sparkle s2">✧</span>
+    <span class="bg-sparkle s3">✦</span>
+    <span class="bg-sparkle s4">✧</span>
+    <span class="bg-sparkle s5">✦</span>
+    <span class="bg-sparkle s6">✧</span>
+  </div>
+
+  <!-- Poofable drifting clouds & poppable rising bubbles layer (hit-tested in script.js so buttons/links never get blocked) -->
+  <div class="bubble-layer" id="bubbleLayer" aria-hidden="true">
     <div class="cloud-drift cloud-drift-1"></div>
     <div class="cloud-drift cloud-drift-2"></div>
     <div class="cloud-drift cloud-drift-3"></div>
@@ -30,12 +40,8 @@
     <span class="bg-bubble b5"></span>
     <span class="bg-bubble b6"></span>
     <span class="bg-bubble b7"></span>
-    <span class="bg-sparkle s1">✦</span>
-    <span class="bg-sparkle s2">✧</span>
-    <span class="bg-sparkle s3">✦</span>
-    <span class="bg-sparkle s4">✧</span>
-    <span class="bg-sparkle s5">✦</span>
-    <span class="bg-sparkle s6">✧</span>
+    <span class="bg-bubble b8"></span>
+    <span class="bg-bubble b9"></span>
   </div>
 
   <!-- Navbar -->
@@ -853,9 +859,14 @@
     </div>
   </div>
 
+  <!-- Discreet Bubble & Cloud Interaction Counter (appears after first pop/poof) -->
+  <button type="button" class="pop-counter" id="popCounter" hidden aria-label="Bubbles popped and clouds poofed — click for a fresh wave" title="Click for a fresh wave of bubbles & clouds!">
+    <span id="popCounterText">🫧 0 popped</span>
+  </button>
+
   <!-- Toast Container -->
   <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

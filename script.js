@@ -1085,11 +1085,297 @@
   }
 
   /* -------------------------------------------
+     Poppable Background Bubbles & Poofable Clouds
+  ------------------------------------------- */
+  function initPoppableBubbles() {
+    const layer = $("#bubbleLayer");
+    const counterBtn = $("#popCounter");
+    const counterText = $("#popCounterText");
+    if (!layer) return;
+
+    let poppedCount = 0;
+    let poofedCount = 0;
+    let audioCtx = null;
+
+    const INTERACTIVE_SEL = "a, button, input, textarea, select, label, summary, [role='tab'], [role='button'], .modal-card, .mascot-card, .faq-q";
+
+    function ensureAudio() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playPopSound(sizePx) {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const startFreq = Math.max(260, Math.min(720, 760 - sizePx * 6));
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(startFreq * 2.1, now + 0.085);
+
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } catch (_) {
+        /* ignore audio failures silently */
+      }
+    }
+
+    function playPoofSound() {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const duration = 0.24;
+        const sampleCount = Math.floor(ctx.sampleRate * duration);
+        const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < sampleCount; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        const now = ctx.currentTime;
+        filter.frequency.setValueAtTime(1150, now);
+        filter.frequency.exponentialRampToValueAtTime(280, now + duration);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+      } catch (_) {
+        /* ignore audio failures silently */
+      }
+    }
+
+    function updateCounter() {
+      if (!counterBtn || !counterText) return;
+      const parts = [];
+      if (poppedCount > 0) parts.push(`🫧 ${poppedCount} popped`);
+      if (poofedCount > 0) parts.push(`☁️ ${poofedCount} poofed`);
+      if (!parts.length) return;
+      counterText.textContent = parts.join(" • ");
+      counterBtn.hidden = false;
+      counterBtn.classList.remove("bump");
+      void counterBtn.offsetWidth;
+      counterBtn.classList.add("bump");
+    }
+
+    function findBubbleAt(x, y) {
+      const bubbles = $$(".bg-bubble", layer);
+      const pad = 10;
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        if (b.classList.contains("popping") || b.classList.contains("respawning")) continue;
+        const rect = b.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) continue;
+        if (parseFloat(getComputedStyle(b).opacity) < 0.08) continue;
+
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const r = Math.max(rect.width, rect.height) / 2 + pad;
+        if (Math.hypot(x - cx, y - cy) <= r) {
+          return { bubble: b, cx, cy, size: rect.width };
+        }
+      }
+      return null;
+    }
+
+    function findCloudAt(x, y) {
+      const clouds = $$(".cloud-drift", layer);
+      for (let i = clouds.length - 1; i >= 0; i--) {
+        const c = clouds[i];
+        if (c.classList.contains("poofing") || c.classList.contains("respawning")) continue;
+        const rect = c.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) continue;
+        if (parseFloat(getComputedStyle(c).opacity) < 0.08) continue;
+
+        // Generous upper padding to include the rounded ::before / ::after cloud bumps
+        const top = rect.top - rect.height * 0.8;
+        const bottom = rect.bottom + 8;
+        const left = rect.left - 8;
+        const right = rect.right + 8;
+        if (x >= left && x <= right && y >= top && y <= bottom) {
+          return {
+            cloud: c,
+            cx: rect.left + rect.width / 2,
+            cy: rect.top + rect.height * 0.25,
+            width: rect.width
+          };
+        }
+      }
+      return null;
+    }
+
+    function popBubble(hit) {
+      const { bubble, cx, cy, size } = hit;
+      const currentTransform = getComputedStyle(bubble).transform;
+      bubble.style.setProperty("--pop-transform", currentTransform === "none" ? "scale(1)" : currentTransform);
+      bubble.classList.add("popping");
+
+      const ring = document.createElement("span");
+      ring.className = "pop-ring";
+      ring.style.left = `${cx}px`;
+      ring.style.top = `${cy}px`;
+      ring.style.setProperty("--size", `${size}px`);
+      document.body.appendChild(ring);
+      window.setTimeout(() => ring.remove(), 450);
+
+      const drops = 7;
+      for (let i = 0; i < drops; i++) {
+        const drop = document.createElement("span");
+        drop.className = "pop-drop";
+        drop.style.left = `${cx}px`;
+        drop.style.top = `${cy}px`;
+        const angle = (Math.PI * 2 * i) / drops + (Math.random() - 0.5) * 0.4;
+        const dist = size * 0.65 + 24 + Math.random() * 28;
+        drop.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        drop.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(drop);
+        window.setTimeout(() => drop.remove(), 580);
+      }
+
+      playPopSound(size);
+
+      poppedCount += 1;
+      updateCounter();
+
+      if (poppedCount === 1 && poofedCount === 0) {
+        showToast("Pop! Keep clicking floating bubbles & clouds 🫧");
+      } else if (poppedCount === 10) {
+        showToast("10 bubbles popped! Certified cloud flipper ✨");
+      }
+
+      window.setTimeout(() => {
+        bubble.classList.remove("popping");
+        bubble.classList.add("respawning");
+        const nextLeft = 4 + Math.random() * 90;
+        const nextDur = 14 + Math.random() * 11;
+        bubble.style.left = `${nextLeft.toFixed(1)}%`;
+        bubble.style.setProperty("--dur", `${nextDur.toFixed(1)}s`);
+        bubble.style.setProperty("--delay", "0s");
+        void bubble.offsetWidth;
+        window.setTimeout(() => {
+          bubble.classList.remove("respawning");
+        }, 250 + Math.random() * 900);
+      }, 280);
+    }
+
+    function poofCloud(hit) {
+      const { cloud, cx, cy, width } = hit;
+      const currentTransform = getComputedStyle(cloud).transform;
+      cloud.style.setProperty("--poof-transform", currentTransform === "none" ? "scale(1)" : currentTransform);
+      cloud.classList.add("poofing");
+
+      // Billow soft cloud puffs outward in a fluffy scatter!
+      const puffs = 8;
+      for (let i = 0; i < puffs; i++) {
+        const puff = document.createElement("span");
+        puff.className = "poof-puff";
+        const sz = 28 + Math.random() * 34;
+        puff.style.setProperty("--sz", `${sz.toFixed(0)}px`);
+        puff.style.left = `${cx + (Math.random() - 0.5) * width * 0.48}px`;
+        puff.style.top = `${cy + (Math.random() - 0.5) * 26}px`;
+        const angle = (Math.PI * 2 * i) / puffs + (Math.random() - 0.5) * 0.5;
+        const dist = 42 + Math.random() * 68;
+        puff.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        puff.style.setProperty("--dy", `${Math.sin(angle) * dist - 20}px`);
+        document.body.appendChild(puff);
+        window.setTimeout(() => puff.remove(), 800);
+      }
+
+      playPoofSound();
+
+      poofedCount += 1;
+      updateCounter();
+
+      if (poofedCount === 1) {
+        showToast("Poof! That cloud went full cotton-candy mist ☁️");
+      }
+
+      window.setTimeout(() => {
+        cloud.classList.remove("poofing");
+        cloud.classList.add("respawning");
+        const nextTop = 10 + Math.random() * 72;
+        cloud.style.top = `${nextTop.toFixed(1)}%`;
+        void cloud.offsetWidth;
+        window.setTimeout(() => {
+          cloud.classList.remove("respawning");
+        }, 700 + Math.random() * 1100);
+      }, 420);
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      if (e.target.closest?.(INTERACTIVE_SEL)) {
+        document.body.classList.remove("bubble-hover");
+        return;
+      }
+      const overToy = Boolean(findBubbleAt(e.clientX, e.clientY) || findCloudAt(e.clientX, e.clientY));
+      document.body.classList.toggle("bubble-hover", overToy);
+    });
+
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest?.(INTERACTIVE_SEL)) return;
+      const bubbleHit = findBubbleAt(e.clientX, e.clientY);
+      if (bubbleHit) {
+        popBubble(bubbleHit);
+        return;
+      }
+      const cloudHit = findCloudAt(e.clientX, e.clientY);
+      if (cloudHit) {
+        poofCloud(cloudHit);
+      }
+    });
+
+    if (counterBtn) {
+      counterBtn.addEventListener("click", () => {
+        for (let i = 0; i < 4; i++) {
+          const extra = document.createElement("span");
+          extra.className = "bg-bubble";
+          const sz = 30 + Math.random() * 34;
+          extra.style.width = `${sz.toFixed(0)}px`;
+          extra.style.height = `${sz.toFixed(0)}px`;
+          extra.style.left = `${8 + Math.random() * 82}%`;
+          extra.style.setProperty("--dur", `${(13 + Math.random() * 8).toFixed(1)}s`);
+          extra.style.setProperty("--delay", `${(-Math.random() * 2).toFixed(1)}s`);
+          extra.style.setProperty("--sway", `${(Math.random() - 0.5) * 60}px`);
+          layer.appendChild(extra);
+        }
+        const all = $$(".bg-bubble", layer);
+        while (all.length > 20) {
+          all.shift().remove();
+        }
+        // Also bring back any respawning clouds right away
+        $$(".cloud-drift.respawning", layer).forEach((c) => c.classList.remove("respawning"));
+        showToast("Fresh wave of bubbles & clouds released! 🫧☁️");
+      });
+    }
+  }
+
+  /* -------------------------------------------
      Boot
   ------------------------------------------- */
   initTheme();
   initMobileNav();
   initMascot();
+  initPoppableBubbles();
   initFarmTabs();
   initFilters();
   renderScenarios();

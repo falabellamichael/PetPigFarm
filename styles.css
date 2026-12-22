@@ -301,31 +301,227 @@ html[data-theme="twilight"] .cloud-drift {
   100% { transform: translateX(calc(-115vw - 280px)) translateY(0); }
 }
 
-/* Rising Iridescent Bubbles */
+/* Dedicated Poppable Rising Bubbles Layer */
+.bubble-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
 .bg-bubble {
   position: absolute;
   bottom: -90px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 162, 214, 0.36) 44%, rgba(88, 101, 242, 0.22) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
-  box-shadow: inset 0 -6px 14px rgba(139, 92, 246, 0.16), 0 8px 22px rgba(255, 95, 162, 0.14);
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 162, 214, 0.44) 44%, rgba(88, 101, 242, 0.28) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 -6px 14px rgba(139, 92, 246, 0.2), 0 8px 24px rgba(255, 95, 162, 0.18);
   opacity: 0;
   will-change: transform, opacity;
   animation: bubbleRise var(--dur, 18s) ease-in-out infinite var(--delay, 0s);
 }
 
-html[data-theme="twilight"] .bg-bubble {
-  background: radial-gradient(circle at 30% 28%, rgba(255, 224, 244, 0.6) 0%, rgba(255, 95, 162, 0.22) 48%, rgba(88, 101, 242, 0.24) 100%);
-  border-color: rgba(255, 165, 220, 0.42);
+.bg-bubble::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  left: 22%;
+  width: 28%;
+  height: 18%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  transform: rotate(-28deg);
 }
 
-.bg-bubble.b1 { left: 7%;  width: 34px; height: 34px; --dur: 17s; --delay: -2s;  --sway: 26px; }
-.bg-bubble.b2 { left: 19%; width: 52px; height: 52px; --dur: 23s; --delay: -11s; --sway: -30px; }
-.bg-bubble.b3 { left: 37%; width: 24px; height: 24px; --dur: 15s; --delay: -6s;  --sway: 18px; }
-.bg-bubble.b4 { left: 56%; width: 44px; height: 44px; --dur: 21s; --delay: -14s; --sway: -24px; }
-.bg-bubble.b5 { left: 73%; width: 30px; height: 30px; --dur: 16s; --delay: -4s;  --sway: 22px; }
-.bg-bubble.b6 { left: 86%; width: 58px; height: 58px; --dur: 25s; --delay: -9s;  --sway: -34px; }
-.bg-bubble.b7 { left: 93%; width: 22px; height: 22px; --dur: 14s; --delay: -1s;  --sway: 16px; }
+html[data-theme="twilight"] .bg-bubble {
+  background: radial-gradient(circle at 30% 28%, rgba(255, 224, 244, 0.7) 0%, rgba(255, 95, 162, 0.28) 48%, rgba(88, 101, 242, 0.3) 100%);
+  border-color: rgba(255, 175, 228, 0.52);
+}
+
+.bg-bubble.popping {
+  animation: bubblePopBurst 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.bg-bubble.respawning {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+@keyframes bubblePopBurst {
+  0% {
+    transform: var(--pop-transform, scale(1));
+    opacity: 0.9;
+  }
+  55% {
+    transform: var(--pop-transform, scale(1)) scale(1.42);
+    opacity: 0.65;
+  }
+  100% {
+    transform: var(--pop-transform, scale(1)) scale(1.75);
+    opacity: 0;
+  }
+}
+
+.bg-bubble.b1 { left: 5%;  width: 40px; height: 40px; --dur: 17s; --delay: -2s;  --sway: 24px; }
+.bg-bubble.b2 { left: 15%; width: 58px; height: 58px; --dur: 23s; --delay: -11s; --sway: -28px; }
+.bg-bubble.b3 { left: 29%; width: 32px; height: 32px; --dur: 15s; --delay: -6s;  --sway: 20px; }
+.bg-bubble.b4 { left: 46%; width: 48px; height: 48px; --dur: 21s; --delay: -14s; --sway: -22px; }
+.bg-bubble.b5 { left: 64%; width: 36px; height: 36px; --dur: 16s; --delay: -4s;  --sway: 22px; }
+.bg-bubble.b6 { left: 79%; width: 62px; height: 62px; --dur: 25s; --delay: -9s;  --sway: -30px; }
+.bg-bubble.b7 { left: 90%; width: 38px; height: 38px; --dur: 14s; --delay: -1s;  --sway: -16px; }
+.bg-bubble.b8 { left: 11%; width: 44px; height: 44px; --dur: 19s; --delay: -7s;  --sway: 26px; }
+.bg-bubble.b9 { left: 84%; width: 50px; height: 50px; --dur: 20s; --delay: -16s; --sway: -20px; }
+
+.cloud-drift.poofing {
+  animation: cloudPoofAway 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.cloud-drift.respawning {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+@keyframes cloudPoofAway {
+  0% {
+    transform: var(--poof-transform, scale(1));
+    opacity: 0.72;
+    filter: blur(0px);
+  }
+  45% {
+    transform: var(--poof-transform, scale(1)) scale(1.22, 1.32);
+    opacity: 0.55;
+    filter: blur(4px);
+  }
+  100% {
+    transform: var(--poof-transform, scale(1)) scale(1.65, 1.15);
+    opacity: 0;
+    filter: blur(12px);
+  }
+}
+
+.poof-puff {
+  position: fixed;
+  width: var(--sz, 36px);
+  height: var(--sz, 36px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 224, 244, 0.8) 58%, rgba(168, 132, 255, 0.36) 100%);
+  box-shadow: 0 6px 18px rgba(88, 101, 242, 0.14);
+  pointer-events: none;
+  z-index: 140;
+  animation: puffBillow 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html[data-theme="twilight"] .poof-puff {
+  background: radial-gradient(circle at 35% 32%, rgba(244, 232, 255, 0.85) 0%, rgba(196, 152, 255, 0.55) 56%, rgba(255, 110, 185, 0.25) 100%);
+}
+
+@keyframes puffBillow {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.45);
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+/* Pop ripple ring & splash droplets */
+.pop-ring {
+  position: fixed;
+  width: var(--size, 44px);
+  height: var(--size, 44px);
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 110, 188, 0.85);
+  box-shadow: 0 0 16px rgba(88, 101, 242, 0.4);
+  pointer-events: none;
+  z-index: 140;
+  transform: translate(-50%, -50%) scale(0.7);
+  animation: popRingExpand 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popRingExpand {
+  0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.15); opacity: 0; }
+}
+
+.pop-drop {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--grad-main);
+  box-shadow: 0 0 8px rgba(255, 95, 162, 0.65);
+  pointer-events: none;
+  z-index: 141;
+  animation: popDropFly 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popDropFly {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.bubble-hover {
+  cursor: pointer !important;
+}
+
+.pop-counter {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.98rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.pop-counter[hidden] {
+  display: none;
+}
+
+.pop-counter:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--pink);
+}
+
+.pop-counter.bump {
+  animation: counterBump 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes counterBump {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
 
 @keyframes bubbleRise {
   0% {
