@@ -1557,6 +1557,380 @@ html[data-theme="twilight"] .float-chip {
   color: var(--text-muted);
 }
 
+/* ==========================================================
+   Persistent Bottom PetPig Companion Footer Dock
+   ========================================================== */
+body.has-pig-dock {
+  padding-bottom: 162px;
+}
+
+body.has-pig-dock.pig-dock-tucked {
+  padding-bottom: 54px;
+}
+
+body.has-pig-dock .pop-counter {
+  bottom: 168px;
+}
+
+body.has-pig-dock.pig-dock-tucked .pop-counter {
+  bottom: 56px;
+}
+
+body.has-pig-dock .toast-stack {
+  bottom: 168px;
+}
+
+body.has-pig-dock.pig-dock-tucked .toast-stack {
+  bottom: 56px;
+}
+
+.pig-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  border-top: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 -12px 34px rgba(88, 101, 242, 0.16), 0 -4px 16px rgba(255, 95, 162, 0.1);
+}
+
+.pig-dock-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+  padding: 0.42rem clamp(0.75rem, 2.4vw, 1.4rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.pig-dock.is-tucked .pig-dock-bar {
+  border-bottom: none;
+}
+
+.pig-dock-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+}
+
+.pig-dock-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--grad-main);
+  flex-shrink: 0;
+}
+
+.pig-dock-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: var(--bg-solid);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.dock-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--pink-bright);
+}
+
+.dock-btn-primary {
+  background: var(--grad-btn);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.28);
+}
+
+.dock-btn-primary:hover {
+  background: var(--grad-btn-hover);
+  color: #ffffff;
+}
+
+.dock-chevron {
+  transition: transform var(--transition);
+}
+
+.pig-dock.is-tucked .dock-chevron {
+  transform: rotate(180deg);
+}
+
+.pig-dock-stage {
+  position: relative;
+  height: 112px;
+  overflow-x: clip;
+  overflow-y: visible;
+  background: linear-gradient(180deg, #6974f5 0%, #9b7bf7 44%, #ff9bd0 78%, #ffdbf0 100%);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.pig-dock.is-tucked .pig-dock-stage {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-theme="twilight"] .pig-dock-stage {
+  background: linear-gradient(180deg, #1b1447 0%, #381e6b 46%, #7a2c7c 80%, #471d59 100%);
+}
+
+.pasture-sky-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pasture-mini-cloud {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.42);
+  height: auto;
+}
+
+html[data-theme="twilight"] .pasture-mini-cloud {
+  color: rgba(208, 186, 255, 0.22);
+}
+
+.pmc-1 { width: 82px; top: 8px; left: 8%; animation: cloudDrift 18s ease-in-out infinite alternate; }
+.pmc-2 { width: 70px; top: 14px; right: 11%; opacity: 0.85; animation: cloudDrift 22s ease-in-out infinite alternate-reverse; }
+.pmc-3 { width: 62px; top: 10px; left: 48%; opacity: 0.68; animation: cloudDrift 25s ease-in-out infinite alternate; }
+
+.pasture-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  border-radius: 50% 50% 0 0 / 16px 16px 0 0;
+  background: linear-gradient(180deg, rgba(255, 248, 254, 0.94) 0%, rgba(242, 229, 255, 0.96) 100%);
+  box-shadow: 0 -6px 20px rgba(255, 130, 198, 0.26);
+  pointer-events: none;
+}
+
+html[data-theme="twilight"] .pasture-ground {
+  background: linear-gradient(180deg, rgba(72, 46, 128, 0.92) 0%, rgba(40, 24, 82, 0.98) 100%);
+  box-shadow: 0 -6px 20px rgba(255, 95, 162, 0.22);
+}
+
+.pig-shadow {
+  position: absolute;
+  bottom: 9px;
+  left: 28%;
+  width: 84px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(68, 42, 128, 0.34) 0%, transparent 72%);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pig-actor {
+  position: absolute;
+  bottom: 4px;
+  left: 28%;
+  width: 138px;
+  height: 109px;
+  transform: translate(-50%, 0);
+  transform-origin: center 88%;
+  cursor: grab;
+  z-index: 4;
+  will-change: left, transform;
+}
+
+.pig-actor:active {
+  cursor: grabbing;
+}
+
+.pig-actor svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pig-speech {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.24rem 0.64rem;
+  border-radius: var(--radius-tag);
+  background: rgba(34, 22, 63, 0.88);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  box-shadow: 0 6px 16px rgba(20, 10, 48, 0.28);
+}
+
+.pig-speech.visible {
+  opacity: 1;
+}
+
+.pig-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.pig-fx {
+  position: absolute;
+  transform: translate(-50%, 0);
+  pointer-events: none;
+}
+
+.pig-fx-heart {
+  color: #ff4f9a;
+  animation: pigFxRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pig-fx-heart .lucide {
+  width: 16px;
+  height: 16px;
+  fill: #ff5fa2;
+}
+
+.pig-fx-sparkle {
+  color: #ffffff;
+  animation: pigFxRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pig-fx-sparkle .lucide {
+  width: 15px;
+  height: 15px;
+}
+
+.pig-fx-puff {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 210, 238, 0.45) 65%, transparent 100%);
+  animation: pigPuffFade 0.65s ease-out forwards;
+}
+
+.pig-fx-zzz {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(67, 56, 202, 0.55);
+  animation: pigZzzFloat 1.2s ease-out forwards;
+}
+
+@keyframes pigFxRise {
+  0% { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
+  100% { transform: translate(-50%, -44px) scale(1.18); opacity: 0; }
+}
+
+@keyframes pigPuffFade {
+  0% { transform: translate(-50%, 0) scale(0.5); opacity: 0.88; }
+  100% { transform: translate(-50%, -14px) scale(1.6); opacity: 0; }
+}
+
+@keyframes pigZzzFloat {
+  0% { transform: translate(-50%, 0) scale(0.7); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translate(-24%, -38px) scale(1.2); opacity: 0; }
+}
+
+.pig-treat-berry {
+  position: absolute;
+  bottom: 16px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 30%, #ffe6f6 0%, #ff5fa2 48%, #5865f2 100%);
+  box-shadow: 0 4px 12px rgba(88, 101, 242, 0.4), 0 0 10px rgba(255, 95, 162, 0.55);
+  animation: berryDrop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.berry-shine {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes berryDrop {
+  0% { transform: translate(-50%, -76px) scale(0.6); opacity: 0; }
+  70% { transform: translate(-50%, 3px) scale(1.15, 0.85); opacity: 1; }
+  100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+
+.pasture-tap-ring {
+  position: absolute;
+  bottom: 16px;
+  width: 24px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  transform: translateX(-50%) scale(0.5);
+  animation: tapRingOut 0.5s ease-out forwards;
+}
+
+@keyframes tapRingOut {
+  0% { transform: translateX(-50%) scale(0.5); opacity: 0.95; }
+  100% { transform: translateX(-50%) scale(2.0); opacity: 0; }
+}
+
+@media (max-width: 720px) {
+  .dock-btn span {
+    display: none;
+  }
+  .dock-tuck-btn span {
+    display: inline;
+  }
+  .dock-btn {
+    padding: 0.34rem 0.52rem;
+  }
+  .pig-dock-stage {
+    height: 98px;
+  }
+  .pig-actor {
+    width: 118px;
+    height: 94px;
+  }
+  body.has-pig-dock {
+    padding-bottom: 148px;
+  }
+}
+
 /* Farm Roster Band (Many Models, Engines & Services) */
 .farm-band {
   background: linear-gradient(135deg, rgba(238, 240, 255, 0.58) 0%, rgba(249, 236, 255, 0.52) 50%, rgba(255, 234, 245, 0.58) 100%);
@@ -3809,6 +4183,7 @@ html[data-theme="twilight"] .st-ready { background: rgba(139, 92, 246, 0.4); col
   .wb-tabs,
   .no-print,
   .site-footer,
+  .pig-dock,
   .toast-stack {
     display: none !important;
   }
