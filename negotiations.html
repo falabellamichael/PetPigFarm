@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negotiations &amp; Finished Ask Reports — PetPigFarm</title>
+  <meta name="description" content="Manage every PetPigFarm asking negotiation, refine multi-model/engine/service terms, and build thorough print-ready finished negotiation reports." />
+  <meta name="petpigfarm-backend" content="static-only" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235865F2'/%3E%3Cstop offset='100%25' stop-color='%23FF6FB5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M18 39c-5 0-8-3.4-8-7.6 0-3.7 2.8-6.8 6.5-7.4C17.7 18.8 22.3 15 27.8 15c3.4 0 6.5 1.4 8.6 3.7 1.3-.5 2.7-.7 4.2-.7 6 0 11 4.6 11.4 10.4 2.9 1.2 4.8 4 4.8 7.1 0 4.3-3.5 7.7-8 7.7H18z' fill='%23FFD1E8'/%3E%3Cellipse cx='32' cy='34' rx='7.5' ry='5.4' fill='%23FF8DC7'/%3E%3Ccircle cx='29.2' cy='34' r='1.3' fill='%234B2C7A'/%3E%3Ccircle cx='34.8' cy='34' r='1.3' fill='%234B2C7A'/%3E%3Ccircle cx='23.5' cy='28.5' r='2' fill='%233A2363'/%3E%3Ccircle cx='40.5' cy='28.5' r='2' fill='%233A2363'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body class="neg-page">
+  <!-- Ambient animated sky -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="sky-mesh"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <span class="bg-sparkle s1">✦</span>
+    <span class="bg-sparkle s3">✦</span>
+    <span class="bg-sparkle s5">✦</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <nav class="nav-shell container" aria-label="Primary navigation">
+      <a href="index.html" class="brand" aria-label="PetPigFarm Home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+            <path d="M12 31c-4 0-6.5-2.7-6.5-6.1 0-3 2.2-5.4 5.2-5.9C11.7 14.8 15.4 11.8 19.9 11.8c2.8 0 5.3 1.2 7 3 1-.4 2.1-.6 3.3-.6 4.9 0 8.9 3.7 9.2 8.4 2.3 1 3.9 3.2 3.9 5.7 0 3.4-2.8 6.2-6.4 6.2H12z" fill="#FFE0F0"/>
+            <ellipse cx="24" cy="27.2" rx="6" ry="4.2" fill="#FF8AC4"/>
+            <circle cx="21.9" cy="27.2" r="1.1" fill="#462875"/>
+            <circle cx="26.1" cy="27.2" r="1.1" fill="#462875"/>
+            <circle cx="17.2" cy="22.8" r="1.6" fill="#321B5A"/>
+            <circle cx="30.8" cy="22.8" r="1.6" fill="#321B5A"/>
+          </svg>
+        </span>
+        <span class="brand-text">PetPig<span class="gradient-text">Farm</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#farm">The Farm</a>
+        <a href="index.html#services">Services</a>
+        <a href="negotiations.html" class="nav-active" aria-current="page">Negotiations</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-pill" id="themeToggle" aria-pressed="false" aria-label="Toggle Twilight mode" title="Switch Day / Twilight cloud mode">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Twilight</span>
+        </button>
+        <a href="index.html#negotiate" class="btn btn-primary btn-sm nav-cta">+ New Deal</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="index.html" class="drawer-link">Home</a>
+      <a href="index.html#farm" class="drawer-link">The Farm Roster</a>
+      <a href="index.html#services" class="drawer-link">Services</a>
+      <a href="negotiations.html" class="drawer-link">Negotiations Desk</a>
+      <a href="index.html#negotiate" class="btn btn-primary drawer-cta">+ Start New Deal</a>
+    </div>
+  </header>
+
+  <main class="container neg-main">
+    <!-- Hero Banner -->
+    <section class="neg-hero">
+      <div>
+        <div class="eyebrow-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="syncStatusText">Checking negotiation inbox&hellip;</span>
+        </div>
+        <h1 class="neg-title">
+          Negotiations <span class="gradient-text">Desk &amp; Reports</span>
+        </h1>
+        <p class="neg-subtitle">
+          Track every added asking negotiation across models, engines, services, and side VMs. Refine counter-terms, log trade-offs, mark deals finished, and generate a thorough print-ready report.
+        </p>
+      </div>
+      <div class="neg-hero-actions">
+        <button type="button" class="btn btn-primary" id="quickAddBtn">+ Quick Add Negotiation</button>
+        <button type="button" class="btn btn-secondary" id="refreshInboxBtn">↻ Refresh</button>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="neg-kpi-grid" aria-label="Negotiation summary metrics">
+      <div class="bubble-card neg-kpi">
+        <span class="kpi-label">Total Negotiations</span>
+        <strong id="kpiTotal">0</strong>
+        <span class="kpi-sub">All saved &amp; inbox asks</span>
+      </div>
+      <div class="bubble-card neg-kpi">
+        <span class="kpi-label">Open / Haggling</span>
+        <strong id="kpiOpen">0</strong>
+        <span class="kpi-sub">New, negotiating &amp; ready</span>
+      </div>
+      <div class="bubble-card neg-kpi">
+        <span class="kpi-label">Finished Reports</span>
+        <strong id="kpiFinished">0</strong>
+        <span class="kpi-sub">Ready to hand off / print</span>
+      </div>
+      <div class="bubble-card neg-kpi">
+        <span class="kpi-label">Tracks Queued</span>
+        <strong id="kpiTracks">0</strong>
+        <span class="kpi-sub">Across models, engines &amp; services</span>
+      </div>
+    </section>
+
+    <!-- Filter & Search Toolbar -->
+    <section class="neg-toolbar bubble-card" aria-label="Filter negotiations">
+      <div class="neg-search-wrap">
+        <input type="search" id="negSearch" placeholder="Search by title, name, contact, model, engine, or ID..." aria-label="Search negotiations" />
+      </div>
+      <div class="neg-status-filters" id="negStatusFilters" role="tablist" aria-label="Filter by status">
+        <button type="button" class="filter-pill active" data-status="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-pill" data-status="new" role="tab" aria-selected="false">New</button>
+        <button type="button" class="filter-pill" data-status="negotiating" role="tab" aria-selected="false">Negotiating</button>
+        <button type="button" class="filter-pill" data-status="ready" role="tab" aria-selected="false">Ready</button>
+        <button type="button" class="filter-pill" data-status="finished" role="tab" aria-selected="false">Finished</button>
+        <button type="button" class="filter-pill" data-status="archived" role="tab" aria-selected="false">Archived</button>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace -->
+    <section class="neg-workspace">
+      <!-- Left: Negotiation Queue -->
+      <aside class="neg-queue" aria-label="Added negotiations list">
+        <div class="queue-header">
+          <h2>Added Negotiations</h2>
+          <span class="footprint-pill" id="queueCountPill">0 shown</span>
+        </div>
+        <div id="negList" class="neg-list"></div>
+      </aside>
+
+      <!-- Right: Workbench & Thorough Finished Report -->
+      <section class="neg-detail bubble-card" id="negDetail" aria-label="Negotiation details and report">
+        <div class="neg-empty-state" id="negEmptyDetail">
+          <div class="empty-emoji" aria-hidden="true">☁️</div>
+          <h3>Select or add a negotiation</h3>
+          <p>Choose an ask on the left to shape counter-terms and generate a thorough finished report, or add a new negotiation right now.</p>
+          <div class="hero-cta-row" style="justify-content:center;margin-top:0.6rem;">
+            <button type="button" class="btn btn-primary" id="emptyQuickAddBtn">+ Quick Add Negotiation</button>
+            <a href="index.html#negotiate" class="btn btn-secondary">Open Farm Builder</a>
+          </div>
+        </div>
+
+        <div id="negWorkbench" hidden>
+          <!-- Active Header -->
+          <div class="wb-head">
+            <div class="wb-title-block">
+              <div class="wb-badges">
+                <span class="status-badge" id="wbStatusBadge">New</span>
+                <span class="footprint-pill" id="wbSourceBadge">Local</span>
+                <span class="footprint-pill mono-pill" id="wbIdBadge">ppf_</span>
+              </div>
+              <h2 id="wbTitle">Negotiation Title</h2>
+              <p id="wbMeta" class="wb-meta"></p>
+            </div>
+            <div class="wb-head-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="finishBuildReportBtn">
+                Mark Finished &amp; Report ✨
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="wbDeleteBtn">Delete</button>
+            </div>
+          </div>
+
+          <!-- Workbench Tabs -->
+          <div class="wb-tabs" role="tablist" aria-label="Negotiation views">
+            <button type="button" class="farm-tab active" data-wb-tab="terms" role="tab" aria-selected="true">🤝 Negotiate &amp; Terms</button>
+            <button type="button" class="farm-tab" data-wb-tab="report" role="tab" aria-selected="false">📄 Thorough Report</button>
+            <button type="button" class="farm-tab" data-wb-tab="log" role="tab" aria-selected="false">🕒 Activity Log</button>
+          </div>
+
+          <!-- Tab 1: Negotiate & Terms -->
+          <div class="wb-panel" id="panelTerms" role="tabpanel">
+            <form id="wbForm" class="wb-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="wbTitleInput">Negotiation title</label>
+                  <input type="text" id="wbTitleInput" placeholder="e.g. Multi-Model Harness + Side VM" />
+                </div>
+                <div class="field">
+                  <label for="wbStatusSelect">Stage / Status</label>
+                  <select id="wbStatusSelect">
+                    <option value="new">New (Incoming Ask)</option>
+                    <option value="negotiating">Negotiating (Haggling Terms)</option>
+                    <option value="ready">Ready (Pending Final Sign-Off)</option>
+                    <option value="finished">Finished (Final Ask Report Ready)</option>
+                    <option value="archived">Archived</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="wbNameInput">Requester name / handle</label>
+                  <input type="text" id="wbNameInput" placeholder="e.g. Sam" />
+                </div>
+                <div class="field">
+                  <label for="wbContactInput">Contact (email / Discord)</label>
+                  <input type="text" id="wbContactInput" placeholder="you@domain.com" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Service tracks, engines &amp; model work</label>
+                <div class="chip-grid" id="wbServiceChips"></div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="wbVmSelect">Side compute / hosting</label>
+                  <select id="wbVmSelect">
+                    <option value="byo">None / My Infra (BYO Cloud)</option>
+                    <option value="sandbox">Tiny Sandbox VM</option>
+                    <option value="modest">Modest App VM</option>
+                    <option value="ai-sidecar">AI Sidecar Slot</option>
+                    <option value="combo">VM + AI Sidecar</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="wbCollabSelect">Collaboration style</label>
+                  <select id="wbCollabSelect">
+                    <option value="sprint">One-Off Sprint</option>
+                    <option value="retainer">Cozy Retainer</option>
+                    <option value="pair">Pair-Build &amp; Handoff</option>
+                    <option value="experiment">Weird Experiment</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="wbBudgetRange">Budget / trade-off flexibility — <span id="wbBudgetReadout" class="budget-readout"></span></label>
+                <input type="range" id="wbBudgetRange" min="1" max="4" step="1" value="2" />
+              </div>
+
+              <div class="field">
+                <label for="wbIdeaInput">Original asking scenario &amp; queued Farm items</label>
+                <textarea id="wbIdeaInput" rows="4"></textarea>
+              </div>
+
+              <hr class="wb-divider" />
+              <h3 class="wb-subhead">Counter-Terms &amp; Final Agreement</h3>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="termPrice">Asking / agreed price or trade model</label>
+                  <input type="text" id="termPrice" placeholder="e.g. $950 flat (2 milestones) + $60/mo side VM" />
+                </div>
+                <div class="field">
+                  <label for="termTimeline">Target timeline / pacing</label>
+                  <input type="text" id="termTimeline" placeholder="e.g. 2 weeks to v1 + 3 days eval tuning" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="termHosting">Ownership &amp; hosting plan</label>
+                <input type="text" id="termHosting" placeholder="e.g. Client owns all code/weights; runs on PetPigFarm modest VM with BYO export" />
+              </div>
+
+              <div class="field">
+                <label for="termStack">Specific models &amp; engines agreed</label>
+                <textarea id="termStack" rows="2" placeholder="e.g. Fast local router + LoRA tone adapter, agentic harness engine, replay eval runner"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="termScopeChanges">Scope trade-offs (trimmed / added / phased)</label>
+                <textarea id="termScopeChanges" rows="2" placeholder="e.g. Start with 2 workflows now; defer Slack UI polish to phase 2"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="termRisks">Risks, caveats &amp; open questions</label>
+                <textarea id="termRisks" rows="2" placeholder="e.g. Confirm clean dataset count before starting LoRA run; modest traffic limit on sidecar"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="termFinalSummary">Final summary note for the report</label>
+                <textarea id="termFinalSummary" rows="2" placeholder="Optional custom closing paragraph included at the top of the finished report..."></textarea>
+              </div>
+
+              <div class="wb-save-bar">
+                <button type="submit" class="btn btn-primary" id="wbSaveBtn">Save Changes</button>
+                <button type="button" class="btn btn-secondary" id="wbJumpReportBtn">Preview Thorough Report →</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tab 2: Thorough Report -->
+          <div class="wb-panel" id="panelReport" role="tabpanel" hidden>
+            <div class="report-toolbar no-print">
+              <button type="button" class="btn btn-primary btn-sm" id="copyMdReportBtn">Copy Markdown</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadMdReportBtn">Download .md</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadJsonReportBtn">Download .json</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="printReportBtn">Print / Save PDF</button>
+            </div>
+            <article class="report-sheet" id="reportSheet"></article>
+          </div>
+
+          <!-- Tab 3: Activity Log -->
+          <div class="wb-panel" id="panelLog" role="tabpanel" hidden>
+            <form id="noteForm" class="note-form">
+              <input type="text" id="newNoteInput" placeholder="Log a counter-offer, client reply, or agreed tweak..." aria-label="New negotiation note" />
+              <button type="submit" class="btn btn-primary btn-sm">Add Note</button>
+            </form>
+            <div class="activity-list" id="activityList"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 PetPigFarm &bull; Negotiations Desk &amp; Finished Asking Reports</span>
+      <a href="index.html" class="back-top-btn">← Back to PetPigFarm</a>
+    </div>
+  </footer>
+
+  <!-- Quick Add Negotiation Modal -->
+  <div class="modal-backdrop" id="quickAddModal" hidden role="dialog" aria-modal="true" aria-labelledby="quickAddTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeQuickAddModal" aria-label="Close quick add modal">&times;</button>
+      <span class="section-tag">New Ask</span>
+      <h3 id="quickAddTitle" style="font-size:1.65rem;margin-top:0.55rem;">Add a Negotiation</h3>
+      <p class="modal-sub">Capture a fresh asking scenario straight into the queue, then shape terms and build its finished report.</p>
+      <form id="quickAddForm" class="wb-form" style="margin-top:1.15rem;" novalidate>
+        <div class="field">
+          <label for="qaTitle">Title</label>
+          <input type="text" id="qaTitle" placeholder="e.g. Dual-Engine Research Harness + Config Pack" required />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="qaName">Requester</label>
+            <input type="text" id="qaName" placeholder="Name or handle" />
+          </div>
+          <div class="field">
+            <label for="qaContact">Contact</label>
+            <input type="text" id="qaContact" placeholder="Email / Discord" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="qaVm">Side Compute</label>
+            <select id="qaVm">
+              <option value="byo">None / My Infra</option>
+              <option value="sandbox">Tiny Sandbox VM</option>
+              <option value="modest">Modest App VM</option>
+              <option value="ai-sidecar">AI Sidecar Slot</option>
+              <option value="combo">VM + AI Sidecar</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qaCollab">Collab Style</label>
+            <select id="qaCollab">
+              <option value="sprint">One-Off Sprint</option>
+              <option value="retainer">Cozy Retainer</option>
+              <option value="pair">Pair-Build &amp; Handoff</option>
+              <option value="experiment">Weird Experiment</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="qaIdea">Scenario &amp; asking notes</label>
+          <textarea id="qaIdea" rows="3" placeholder="Describe the models, engines, workflows, or services requested..."></textarea>
+        </div>
+        <div class="modal-footer-row" style="justify-content:flex-start;">
+          <button type="submit" class="btn btn-primary">Add to Negotiations →</button>
+          <button type="button" class="btn btn-secondary" id="cancelQuickAddBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="negotiations.js?v=1"></script>
+</body>
+</html>

@@ -1023,9 +1023,20 @@
         const delivery = await submitProposalToBackend(buildSubmissionPayload(brief, title));
 
         saved.unshift({
-          id: Date.now(),
+          id: delivery.id || `local_${Date.now()}`,
           title,
+          name: state.name.trim(),
+          contact: state.contact.trim(),
+          idea: state.idea.trim(),
+          services: [...state.services],
+          vm: state.vm,
+          collab: state.collab,
+          budget: state.budget,
+          status: "new",
+          terms: {},
+          history: [{ at: new Date().toISOString(), type: "created", text: "Created from the PetPigFarm Deal Builder." }],
           createdAt: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }),
+          updatedAt: new Date().toISOString(),
           brief,
           delivery: delivery.delivered ? "server" : "local",
           serverId: delivery.id || null
