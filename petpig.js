@@ -386,6 +386,12 @@
     document.body.classList.toggle("pig-dock-tucked", pig.tucked);
     if (tuckBtn) tuckBtn.setAttribute("aria-expanded", String(!pig.tucked));
     if (tuckLabel) tuckLabel.textContent = pig.tucked ? "Show" : "Tuck";
+    window.setTimeout(() => {
+      if (typeof syncDockMetrics === "function") syncDockMetrics();
+    }, 40);
+    window.setTimeout(() => {
+      if (typeof syncDockMetrics === "function") syncDockMetrics();
+    }, 320);
     saveState(true);
   }
 
@@ -545,14 +551,62 @@
   }
 
   /* -------------------------------------------
+     Dynamic Dock Height Sync & Mobile Keyboard Hide
+  ------------------------------------------- */
+  let stageWidth = stage.clientWidth || window.innerWidth || 390;
+  let actorWidth = pigWrap.offsetWidth || 106;
+  let shadowWidth = pigShadow ? (pigShadow.offsetWidth || 68) : 68;
+
+  function syncDockMetrics() {
+    const h = Math.round(dock.getBoundingClientRect().height);
+    if (h > 0) {
+      document.documentElement.style.setProperty("--pig-dock-h", `${h}px`);
+    }
+    stageWidth = stage.clientWidth || window.innerWidth || 390;
+    actorWidth = pigWrap.offsetWidth || 106;
+    shadowWidth = pigShadow ? (pigShadow.offsetWidth || 68) : 68;
+  }
+
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => syncDockMetrics());
+    ro.observe(dock);
+    ro.observe(stage);
+  }
+  window.addEventListener("resize", syncDockMetrics, { passive: true });
+  syncDockMetrics();
+
+  // Temporarily slide dock out of the way when typing on phones so keyboard never covers inputs!
+  const FIELD_SEL = "input, textarea, select";
+  const TYPING_TYPES = new Set(["", "text", "email", "number", "search", "tel", "url", "password", "date", "datetime-local", "month", "time", "week"]);
+  function isTypingField(el) {
+    if (!el?.matches?.(FIELD_SEL)) return false;
+    if (el.tagName !== "INPUT") return true;
+    return TYPING_TYPES.has((el.getAttribute("type") || "").toLowerCase());
+  }
+  document.addEventListener("focusin", (e) => {
+    if (window.innerWidth <= 820 && isTypingField(e.target) && !dock.contains(e.target)) {
+      dock.classList.add("is-keyboard-hidden");
+    }
+  });
+  document.addEventListener("focusout", () => {
+    window.setTimeout(() => {
+      if (!isTypingField(document.activeElement)) {
+        dock.classList.remove("is-keyboard-hidden");
+        syncDockMetrics();
+      }
+    }, 120);
+  });
+
+  /* -------------------------------------------
      Pointer & Button Events
   ------------------------------------------- */
   window.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
     const w = window.innerWidth || 1;
     const h = window.innerHeight || 1;
     pig.pointerX = Math.max(0, Math.min(1, e.clientX / w));
     pig.pointerY = Math.max(0, Math.min(1, e.clientY / h));
-  });
+  }, { passive: true });
 
   stage.addEventListener("pointerdown", (e) => {
     if (e.target.closest("#petPigActor") || e.target.closest("button")) return;
@@ -625,6 +679,11 @@
   let stepPuffCooldown = 0;
 
   function tick(now) {
+    if (document.hidden || (pig.tucked && !pig.treat)) {
+      lastTs = now;
+      requestAnimationFrame(tick);
+      return;
+    }
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
     lastTs = now;
     pig.idleTime += dt;
@@ -664,7 +723,6 @@
       pig.vx += (desiredVx - pig.vx) * Math.min(1, dt * 8);
       pig.x = Math.max(0.07, Math.min(0.93, pig.x + pig.vx * dt));
       pig.walkPhase += dt * (pig.zoomiesTimer > 0 ? 18 : 11.5);
-      saveState(false);
 
       stepPuffCooldown -= dt;
       if (stepPuffCooldown <= 0 && pig.y >= -2) {
@@ -749,17 +807,21 @@
     const totalRot = (pig.tilt * 0.3 + gaitWobble) * pig.facing;
     const sleepSink = pig.sleeping ? 5 : 0;
 
-    pigWrap.style.left = `${(pig.x * 100).toFixed(2)}%`;
-    pigWrap.style.transform = `translate(-50%, ${(pig.y + gaitBounce + sleepSink).toFixed(1)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) rotate(${totalRot.toFixed(2)}deg)`;
+    const xPx = pig.x * stageWidth;
+
+    pigWrap.style.transform = `translate3d(${(xPx - actorWidth * 0.5).toFixed(1)}px, ${(pig.y + gaitBounce + sleepSink).toFixed(1)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) rotate(${totalRot.toFixed(2)}deg)`;
 
     if (pigSpeech) {
-      pigSpeech.style.transform = `translateX(-50%) scaleX(${pig.facing})`;
+      // Shift speech bubble inward when PetPig nears left/right edges so text never clips on phones
+      let bubbleShift = -50;
+      if (pig.x > 0.72) bubbleShift = -50 - (pig.x - 0.72) * 140 * pig.facing;
+      else if (pig.x < 0.28) bubbleShift = -50 + (0.28 - pig.x) * 140 * pig.facing;
+      pigSpeech.style.transform = `translateX(${bubbleShift.toFixed(1)}%) scaleX(${pig.facing})`;
     }
 
     if (pigShadow) {
       const hopRatio = Math.max(0.55, 1 + pig.y / 180);
-      pigShadow.style.left = `${(pig.x * 100).toFixed(2)}%`;
-      pigShadow.style.transform = `translateX(-50%) scale(${(hopRatio * (1 + pig.squash * 0.04)).toFixed(3)}, ${hopRatio.toFixed(3)})`;
+      pigShadow.style.transform = `translate3d(${(xPx - shadowWidth * 0.5).toFixed(1)}px, 0, 0) scale(${(hopRatio * (1 + pig.squash * 0.04)).toFixed(3)}, ${hopRatio.toFixed(3)})`;
       pigShadow.style.opacity = String(Math.max(0.22, 0.52 * hopRatio));
     }
 
@@ -806,6 +868,18 @@
 
     requestAnimationFrame(tick);
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) saveState(true);
+  });
+
+  // Persist position once a walk finishes
+  let wasMoving = false;
+  setInterval(() => {
+    const movingNow = Math.abs(pig.vx) > 0.005;
+    if (wasMoving && !movingNow) saveState(true);
+    wasMoving = movingNow;
+  }, 500);
 
   applyTucked(pig.tucked);
   updateChips();

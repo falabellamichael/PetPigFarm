@@ -1177,7 +1177,7 @@
     let poofedCount = 0;
     let audioCtx = null;
 
-    const INTERACTIVE_SEL = "a, button, input, textarea, select, label, summary, [role='tab'], [role='button'], .modal-card, .mascot-card, .faq-q";
+    const INTERACTIVE_SEL = "a, button, input, textarea, select, label, summary, [role='tab'], [role='button'], .modal-card, .mascot-card, .faq-q, .pig-dock, #petpigDock, .pig-dock-stage";
 
     function ensureAudio() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1403,16 +1403,19 @@
       }, 420);
     }
 
+    // Desktop hover-cursor only (never thrash layout during mobile touch-scrolling!)
     document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
       if (e.target.closest?.(INTERACTIVE_SEL)) {
         document.body.classList.remove("bubble-hover");
         return;
       }
       const overToy = Boolean(findBubbleAt(e.clientX, e.clientY) || findCloudAt(e.clientX, e.clientY));
       document.body.classList.toggle("bubble-hover", overToy);
-    });
+    }, { passive: true });
 
-    document.addEventListener("pointerdown", (e) => {
+    // Use 'click' instead of 'pointerdown' so thumb-scrolling never misfires or stalls on phones!
+    document.addEventListener("click", (e) => {
       if (e.target.closest?.(INTERACTIVE_SEL)) return;
       const bubbleHit = findBubbleAt(e.clientX, e.clientY);
       if (bubbleHit) {
