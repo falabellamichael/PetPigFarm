@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetPigFarm — A Farm of Many AI Models, Engines &amp; Custom Services</title>
+  <meta name="description" content="PetPigFarm is a bubbly, negotiable cloud studio offering a farm of many AI models, many harness and workflow engines, and many custom services — with modest VMs and AI slots on the side." />
+  <meta name="petpigfarm-backend" content="static-only" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235865F2'/%3E%3Cstop offset='100%25' stop-color='%23FF6FB5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M18 39c-5 0-8-3.4-8-7.6 0-3.7 2.8-6.8 6.5-7.4C17.7 18.8 22.3 15 27.8 15c3.4 0 6.5 1.4 8.6 3.7 1.3-.5 2.7-.7 4.2-.7 6 0 11 4.6 11.4 10.4 2.9 1.2 4.8 4 4.8 7.1 0 4.3-3.5 7.7-8 7.7H18z' fill='%23FFD1E8'/%3E%3Cellipse cx='32' cy='34' rx='7.5' ry='5.4' fill='%23FF8DC7'/%3E%3Ccircle cx='29.2' cy='34' r='1.3' fill='%234B2C7A'/%3E%3Ccircle cx='34.8' cy='34' r='1.3' fill='%234B2C7A'/%3E%3Ccircle cx='23.5' cy='28.5' r='2' fill='%233A2363'/%3E%3Ccircle cx='40.5' cy='28.5' r='2' fill='%233A2363'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient floating gradient orbs & soft cloud silhouettes -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="cloud-drift cloud-drift-1"></div>
+    <div class="cloud-drift cloud-drift-2"></div>
+    <div class="cloud-drift cloud-drift-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="site-header" id="top">
+    <nav class="nav-shell container" aria-label="Primary navigation">
+      <a href="#top" class="brand" aria-label="PetPigFarm Home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+            <path d="M12 31c-4 0-6.5-2.7-6.5-6.1 0-3 2.2-5.4 5.2-5.9C11.7 14.8 15.4 11.8 19.9 11.8c2.8 0 5.3 1.2 7 3 1-.4 2.1-.6 3.3-.6 4.9 0 8.9 3.7 9.2 8.4 2.3 1 3.9 3.2 3.9 5.7 0 3.4-2.8 6.2-6.4 6.2H12z" fill="#FFE0F0"/>
+            <path d="M13 18.5c-1.8-2.6-1-5.6 1.8-5.4 1.4.1 2.7 1.3 3.4 2.7" fill="#FFB8DB"/>
+            <path d="M34.5 16.5c1.5-2.3 4.2-2.7 4.7-.1.3 1.3-.3 2.8-1.4 3.8" fill="#FFB8DB"/>
+            <ellipse cx="24" cy="27.2" rx="6" ry="4.2" fill="#FF8AC4"/>
+            <circle cx="21.9" cy="27.2" r="1.1" fill="#462875"/>
+            <circle cx="26.1" cy="27.2" r="1.1" fill="#462875"/>
+            <circle cx="17.2" cy="22.8" r="1.6" fill="#321B5A"/>
+            <circle cx="30.8" cy="22.8" r="1.6" fill="#321B5A"/>
+            <circle cx="14.6" cy="26.2" r="1.8" fill="#FF6FA8" opacity="0.45"/>
+            <circle cx="33.4" cy="26.2" r="1.8" fill="#FF6FA8" opacity="0.45"/>
+          </svg>
+        </span>
+        <span class="brand-text">PetPig<span class="gradient-text">Farm</span></span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#farm">The Farm</a>
+        <a href="#services">Services</a>
+        <a href="#side-offerings">VMs &amp; AI</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#negotiate">Negotiate</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-pill" id="themeToggle" aria-pressed="false" aria-label="Toggle Twilight mode" title="Switch Day / Twilight cloud mode">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Twilight</span>
+        </button>
+        <a href="#negotiate" class="btn btn-primary btn-sm nav-cta">Make a Deal</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#farm" class="drawer-link">The Farm Roster</a>
+      <a href="#services" class="drawer-link">Services</a>
+      <a href="#side-offerings" class="drawer-link">Side VMs &amp; AI</a>
+      <a href="#scenarios" class="drawer-link">Scenarios</a>
+      <a href="#negotiate" class="drawer-link">Negotiate a Build</a>
+      <a href="#how" class="drawer-link">How It Works</a>
+      <a href="#faq" class="drawer-link">FAQ</a>
+      <a href="#negotiate" class="btn btn-primary drawer-cta">Start a Negotiation</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Many AI models, many engines &amp; many services &bull; 100% negotiable</span>
+        </div>
+
+        <h1 class="hero-title">
+          One cozy cloud farm&mdash;many <span class="gradient-text">AI models, engines</span> &amp; services for <em>you.</em>
+        </h1>
+
+        <p class="hero-subtitle">
+          Raw compute stays modest on purpose&mdash;<strong>PetPigFarm</strong> isn&rsquo;t pretending to be a hyperscaler. The <em>farm</em> is variety: a growing mix of custom AI models, harness &amp; workflow engines, and bespoke services you can mix, match, and negotiate.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#negotiate" class="btn btn-primary btn-lg">
+            <span>Negotiate a Build</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#farm" class="btn btn-secondary btn-lg">Explore the Farm</a>
+        </div>
+
+        <div class="hero-pills" aria-label="Quick highlights">
+          <span class="mini-pill">🧠 Many AI models &amp; adapters</span>
+          <span class="mini-pill">⚙️ Many harness &amp; app engines</span>
+          <span class="mini-pill">🧩 Many custom services</span>
+          <span class="mini-pill">☁️ Modest VMs on the side</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="mascot-stage" id="mascotStage">
+          <div class="mascot-halo" aria-hidden="true"></div>
+          <button type="button" class="mascot-card" id="mascotBtn" aria-label="Boop PetPig the cloud mascot">
+            <img
+              src="assets/petpig-cloud.jpg"
+              alt="PetPig, a cute plump pink piglet shaped like a fluffy cloud floating inside a soft blurple and pink gradient sky"
+              class="mascot-img"
+              width="640"
+              height="640"
+            />
+            <span class="mascot-caption">Boop PetPig ✨</span>
+          </button>
+
+          <div class="float-chip chip-1" aria-hidden="true">
+            <span class="chip-dot pink"></span>
+            <span>Many AI Models</span>
+          </div>
+          <div class="float-chip chip-2" aria-hidden="true">
+            <span class="chip-dot blurple"></span>
+            <span>Many Engines &amp; Harnesses</span>
+          </div>
+          <div class="float-chip chip-3" aria-hidden="true">
+            <span class="chip-dot mix"></span>
+            <span>Many Custom Services</span>
+          </div>
+          <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playful Ticker Strip -->
+    <div class="vibe-strip-shell">
+    <section class="vibe-strip" aria-label="What PetPigFarm focuses on">
+      <div class="vibe-track">
+        <span class="vibe-item">Many AI Models</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">Many Harness &amp; App Engines</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">Many Custom Services</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">Multi-Model Config &amp; Fine-Tuning</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">Modest Side VMs</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">100% Negotiable Mix &amp; Match</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <!-- duplicated for seamless loop -->
+        <span class="vibe-item">Many AI Models</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">Many Harness &amp; App Engines</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">Many Custom Services</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">Multi-Model Config &amp; Fine-Tuning</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">Modest Side VMs</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+        <span class="vibe-item">100% Negotiable Mix &amp; Match</span>
+        <span class="vibe-star" aria-hidden="true">✦</span>
+      </div>
+    </section>
+    </div>
+
+    <!-- Inside the Farm Roster -->
+    <section class="section farm-band" id="farm">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Why It&rsquo;s Called a Farm</span>
+          <h2 class="section-title">Small on mega-hardware. <span class="gradient-text">Big on variety.</span></h2>
+          <p class="section-desc">
+            A farm isn&rsquo;t one giant silo&mdash;it&rsquo;s lots of distinct crops growing side by side. PetPigFarm tends <strong>many AI models</strong>, <strong>many engines</strong>, and <strong>many custom services</strong> so you can pick the exact mix your project calls for.
+          </p>
+        </div>
+
+        <div class="farm-pillars">
+          <div class="bubble-card farm-pillar-card pillar-pink">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">🧠</span>
+              <span class="pillar-count">Many AI Models</span>
+            </div>
+            <h3>Diverse models, tuned per job</h3>
+            <p>
+              Fast tiny routers, quantized local models, reasoning helpers, API mixes, and custom LoRA/SFT adapters&mdash;configured separately or chained together instead of forcing one model to do everything.
+            </p>
+          </div>
+
+          <div class="bubble-card farm-pillar-card pillar-blurple">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">⚙️</span>
+              <span class="pillar-count">Many Engines</span>
+            </div>
+            <h3>Multiple engines under one roof</h3>
+            <p>
+              Agentic harness engines, tool-call routers, workflow orchestrators, context packers, eval &amp; replay runners, webhook queues, and lightweight app backends&mdash;each purpose-built and swappable.
+            </p>
+          </div>
+
+          <div class="bubble-card farm-pillar-card pillar-mix">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">🫧</span>
+              <span class="pillar-count">Many Services</span>
+            </div>
+            <h3>Mix-and-match custom craft</h3>
+            <p>
+              Scenario design, model configs, dataset shaping, fine-tuning, bespoke mini-SaaS dashboards, API glue, setup rescues, and advisory retainers&mdash;bundled and negotiated to fit your exact goals.
+            </p>
+          </div>
+        </div>
+
+        <div class="farm-explorer bubble-card">
+          <div class="farm-explorer-head">
+            <div>
+              <h3>Browse the Farm Stalls</h3>
+              <p>Switch between our model families, engine types, and services&mdash;queue any item straight into your deal card.</p>
+            </div>
+            <div class="farm-tabs" role="tablist" aria-label="Browse farm categories">
+              <button type="button" class="farm-tab active" data-farm-tab="models" role="tab" aria-selected="true">🧠 AI Models</button>
+              <button type="button" class="farm-tab" data-farm-tab="engines" role="tab" aria-selected="false">⚙️ Engines</button>
+              <button type="button" class="farm-tab" data-farm-tab="services" role="tab" aria-selected="false">🧩 Services</button>
+            </div>
+          </div>
+          <div class="farm-stall-grid" id="farmStallGrid" role="tabpanel">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section container" id="services">
+      <div class="section-head">
+        <span class="section-tag">Core Offerings</span>
+        <h2 class="section-title">Many services, built to <span class="gradient-text">mix &amp; match.</span></h2>
+        <p class="section-desc">
+          Off-the-shelf SaaS is great until your setup needs multiple scenarios, engines, and models working in sync. We build the custom connective tissue across all of them.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="bubble-card service-card" data-service="workflows">
+          <div class="service-icon icon-pink" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8 6h8"/><path d="M6.5 8.6 10.5 15.4"/><path d="M17.5 8.6 13.5 15.4"/></svg>
+          </div>
+          <h3>Custom Scenarios &amp; Workflows</h3>
+          <p>
+            End-to-end automation pipelines, branching scenarios, scheduled jobs, webhooks, and quirky multi-tool flows tailored around your real-world messiness.
+          </p>
+          <ul class="check-list">
+            <li>Trigger-to-action scenario design</li>
+            <li>Cross-app API glue &amp; retry logic</li>
+            <li>Human-in-the-loop checkpoints</li>
+          </ul>
+          <button type="button" class="card-action-btn" data-add-service="workflows">
+            Add to negotiation <span>+</span>
+          </button>
+        </article>
+
+        <article class="bubble-card service-card" data-service="harness">
+          <div class="service-icon icon-blurple" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+          </div>
+          <h3>AI Harness &amp; App Engines</h3>
+          <p>
+            Custom runtime engines that sit underneath your AI harnesses and apps&mdash;so tool calling, context packing, state, and guardrails don&rsquo;t fall apart in production.
+          </p>
+          <ul class="check-list">
+            <li>Agentic loop &amp; tool-routing engines</li>
+            <li>Evaluation harnesses &amp; test runners</li>
+            <li>Structured output &amp; fallback plumbing</li>
+          </ul>
+          <button type="button" class="card-action-btn" data-add-service="harness">
+            Add to negotiation <span>+</span>
+          </button>
+        </article>
+
+        <article class="bubble-card service-card" data-service="config">
+          <div class="service-icon icon-mix" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          </div>
+          <h3>Custom AI Model Configuration</h3>
+          <p>
+            Before throwing compute at training, we squeeze real performance out of smart configs: base model choice, quantization, sampling profiles, prompts, and context templates.
+          </p>
+          <ul class="check-list">
+            <li>Model selection &amp; quant tuning</li>
+            <li>System prompt &amp; decoding presets</li>
+            <li>Portable local or cloud config packs</li>
+          </ul>
+          <button type="button" class="card-action-btn" data-add-service="config">
+            Add to negotiation <span>+</span>
+          </button>
+        </article>
+
+        <article class="bubble-card service-card" data-service="finetune">
+          <div class="service-icon icon-lavender" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3.5"/></svg>
+          </div>
+          <h3>Custom Fine-Tuning &amp; Datasets</h3>
+          <p>
+            When prompting hits a ceiling, we help curate clean training examples, run focused LoRA / SFT fine-tunes, and check that the model actually improved where it counts.
+          </p>
+          <ul class="check-list">
+            <li>Dataset shaping &amp; sanity cleanup</li>
+            <li>Focused LoRA / adapter fine-tuning</li>
+            <li>Before/after eval scorecards</li>
+          </ul>
+          <button type="button" class="card-action-btn" data-add-service="finetune">
+            Add to negotiation <span>+</span>
+          </button>
+        </article>
+      </div>
+
+      <!-- Negotiable Philosophy Split Spotlight -->
+      <div class="spotlight-card">
+        <div class="spotlight-media">
+          <img
+            src="assets/petpig-workflow.jpg"
+            alt="Cute cloud-shaped pink PetPig floating above a glossy blurple server cube surrounded by glowing pink workflow ribbons"
+            class="spotlight-img"
+            width="640"
+            height="640"
+            loading="lazy"
+          />
+        </div>
+        <div class="spotlight-copy">
+          <span class="section-tag tag-invert">The Farm Difference</span>
+          <h3>A farm of options, not a mega-cloud.</h3>
+          <p>
+            We keep raw infrastructure modest so every project buys real versatility: many AI models, many harness &amp; workflow engines, and many custom services. Bundle a single mini-tool or combine several engines and fine-tuned models into one negotiable deal.
+          </p>
+          <div class="spotlight-badges">
+            <span class="spot-pill">🧠 Multi-model friendly</span>
+            <span class="spot-pill">⚙️ Multi-engine stacks</span>
+            <span class="spot-pill">🔄 Trade scope &amp; pacing</span>
+          </div>
+          <div class="spotlight-actions">
+            <button type="button" class="btn btn-white" data-quick-select="saas">Add Custom SaaS Wrapper +</button>
+            <a href="#negotiate" class="btn btn-ghost-light">Open Deal Builder</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side Offerings: Modest VMs & Cozy AI -->
+    <section class="section side-band" id="side-offerings">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">On The Side</span>
+          <h2 class="section-title">Modest VMs &amp; <span class="gradient-text">cozy AI slots.</span></h2>
+          <p class="section-desc">
+            We don&rsquo;t have massive server halls or giant GPU clusters&mdash;and we&rsquo;re upfront about it. We keep a small, cared-for slice of compute available as a convenient sidekick to our service work.
+          </p>
+        </div>
+
+        <div class="side-grid">
+          <div class="bubble-card side-card">
+            <div class="side-badge">Tiny &amp; Handy</div>
+            <div class="side-emoji" aria-hidden="true">🫧</div>
+            <h3>Sandbox VMs</h3>
+            <p>
+              Small, right-sized virtual machines for testing custom scenarios, running webhook relays, cron jobs, prototypes, and staging loops without spinning up ten cloud dashboards.
+            </p>
+            <div class="side-meta">
+              <span><strong>Best for:</strong> Prototypes &amp; glue jobs</span>
+              <span><strong>Availability:</strong> Negotiable / limited</span>
+            </div>
+            <button type="button" class="card-action-btn" data-add-vm="sandbox">Select in builder <span>→</span></button>
+          </div>
+
+          <div class="bubble-card side-card featured-side">
+            <div class="side-badge badge-hot">Most Paired</div>
+            <div class="side-emoji" aria-hidden="true">☁️</div>
+            <h3>Modest App VMs</h3>
+            <p>
+              Comfortable everyday boxes to host the lightweight SaaS tool, automation workflow, or AI harness engine we built for you&mdash;kept simple, monitored by humans, easy to move anytime.
+            </p>
+            <div class="side-meta">
+              <span><strong>Best for:</strong> Small apps &amp; harnesses</span>
+              <span><strong>Availability:</strong> Paired with services</span>
+            </div>
+            <button type="button" class="card-action-btn" data-add-vm="modest">Select in builder <span>→</span></button>
+          </div>
+
+          <div class="bubble-card side-card">
+            <div class="side-badge">Small-Batch</div>
+            <div class="side-emoji" aria-hidden="true">✨</div>
+            <h3>AI Sidecar Slots</h3>
+            <p>
+              Modest inference endpoints and testbeds for configured open models or small fine-tuned adapters. Ideal for internal apps, experiments, and low-to-medium traffic magic.
+            </p>
+            <div class="side-meta">
+              <span><strong>Best for:</strong> Tuned small/mid models</span>
+              <span><strong>Availability:</strong> Slot-based &amp; negotiable</span>
+            </div>
+            <button type="button" class="card-action-btn" data-add-vm="ai-sidecar">Select in builder <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="honesty-strip">
+          <div class="honesty-col good">
+            <h4>💜 Where PetPigFarm shines</h4>
+            <ul>
+              <li>Running many AI models side-by-side (configs, routing &amp; LoRA adapters)</li>
+              <li>Building many custom engines: harnesses, eval rigs, workflows &amp; queues</li>
+              <li>Mixing many services: automation, API glue, mini-SaaS &amp; setup rescues</li>
+              <li>Friendly, honest, negotiable human collaboration</li>
+            </ul>
+          </div>
+          <div class="honesty-divider" aria-hidden="true">vs.</div>
+          <div class="honesty-col honest">
+            <h4>🌤️ Where we&rsquo;ll happily point you elsewhere</h4>
+            <ul>
+              <li>Massive multi-region hyperscale clusters or 99.999% SLAs</li>
+              <li>Pre-training giant foundation models from scratch</li>
+              <li>High-volume GPU farm rentals with hundreds of cards</li>
+              <li>Zero-touch enterprise procurement mazes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Scenarios Showcase -->
+    <section class="section container" id="scenarios">
+      <div class="section-head">
+        <span class="section-tag">Example Builds</span>
+        <h2 class="section-title">Custom scenarios <span class="gradient-text">we love crafting.</span></h2>
+        <p class="section-desc">
+          Pick a vibe to filter examples, then open any blueprint to inspect what goes inside and load it straight into your negotiation sketch.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter example scenarios">
+        <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Scenarios</button>
+        <button type="button" class="filter-pill" data-filter="workflows" role="tab" aria-selected="false">Workflows</button>
+        <button type="button" class="filter-pill" data-filter="harness" role="tab" aria-selected="false">AI Harnesses</button>
+        <button type="button" class="filter-pill" data-filter="finetune" role="tab" aria-selected="false">Config &amp; Fine-Tune</button>
+        <button type="button" class="filter-pill" data-filter="side-vm" role="tab" aria-selected="false">Side VMs</button>
+      </div>
+
+      <div class="scenarios-grid" id="scenariosGrid">
+        <!-- Populated dynamically from script.js so cards & modal stay in single source of truth -->
+      </div>
+    </section>
+
+    <!-- Interactive Negotiate Builder -->
+    <section class="section negotiate-section" id="negotiate">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Interactive Builder</span>
+          <h2 class="section-title">Shape your <span class="gradient-text">negotiable deal.</span></h2>
+          <p class="section-desc">
+            No stiff checkout cart. Mix the services and modest side resources you think you need, pick your comfort vibe, and draft a starting sketch we can haggle on together.
+          </p>
+        </div>
+
+        <div class="builder-grid">
+          <form class="builder-controls bubble-card" id="dealForm" novalidate>
+            <div class="builder-step">
+              <div class="step-label">
+                <span class="step-num">1</span>
+                <div>
+                  <h3>What should we mix from the farm?</h3>
+                  <p>Pick one or stack as many service tracks, engines &amp; model jobs as you need.</p>
+                </div>
+              </div>
+              <div class="chip-grid" id="serviceChipGroup">
+                <button type="button" class="toggle-chip selected" data-value="workflows">
+                  <span aria-hidden="true">🔀</span> Custom Scenarios &amp; Workflows
+                </button>
+                <button type="button" class="toggle-chip" data-value="harness">
+                  <span aria-hidden="true">⚙️</span> AI Harness / App Engine
+                </button>
+                <button type="button" class="toggle-chip" data-value="config">
+                  <span aria-hidden="true">🎛️</span> AI Model Config &amp; Presets
+                </button>
+                <button type="button" class="toggle-chip" data-value="finetune">
+                  <span aria-hidden="true">🧪</span> Custom Model Fine-Tuning
+                </button>
+                <button type="button" class="toggle-chip" data-value="saas">
+                  <span aria-hidden="true">🫧</span> Bespoke Mini-SaaS / Dashboard
+                </button>
+                <button type="button" class="toggle-chip" data-value="advisory">
+                  <span aria-hidden="true">💡</span> Architecture / Setup Rescue
+                </button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <div class="step-label">
+                <span class="step-num">2</span>
+                <div>
+                  <h3>Want VMs or AI on the side?</h3>
+                  <p>Keep it on your infra or tuck it onto our modest boxes.</p>
+                </div>
+              </div>
+              <div class="radio-pill-grid" id="vmChipGroup">
+                <button type="button" class="choice-pill selected" data-value="byo">
+                  <strong>None / My Infra</strong>
+                  <span>BYO cloud or local box</span>
+                </button>
+                <button type="button" class="choice-pill" data-value="sandbox">
+                  <strong>Tiny Sandbox VM</strong>
+                  <span>Testbed, cron &amp; glue</span>
+                </button>
+                <button type="button" class="choice-pill" data-value="modest">
+                  <strong>Modest App VM</strong>
+                  <span>Small app or harness host</span>
+                </button>
+                <button type="button" class="choice-pill" data-value="ai-sidecar">
+                  <strong>AI Sidecar Slot</strong>
+                  <span>Small-batch tuned model</span>
+                </button>
+                <button type="button" class="choice-pill" data-value="combo">
+                  <strong>VM + AI Sidecar</strong>
+                  <span>Cozy bundled starter</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <div class="step-label">
+                <span class="step-num">3</span>
+                <div>
+                  <h3>Collaboration style</h3>
+                  <p>How hands-on should PetPigFarm be?</p>
+                </div>
+              </div>
+              <div class="chip-grid" id="collabChipGroup">
+                <button type="button" class="toggle-chip single selected" data-value="sprint">One-Off Sprint</button>
+                <button type="button" class="toggle-chip single" data-value="retainer">Cozy Retainer</button>
+                <button type="button" class="toggle-chip single" data-value="pair">Pair-Build &amp; Handoff</button>
+                <button type="button" class="toggle-chip single" data-value="experiment">Weird Experiment</button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <div class="step-label">
+                <span class="step-num">4</span>
+                <div>
+                  <h3>Budget &amp; trade-off vibe</h3>
+                  <p id="budgetLabelText" class="budget-readout">Flexible Middle — balanced scope &amp; pacing</p>
+                </div>
+              </div>
+              <div class="slider-wrap">
+                <input type="range" id="budgetSlider" min="1" max="4" step="1" value="2" aria-label="Budget and trade-off flexibility" />
+                <div class="slider-ticks" aria-hidden="true">
+                  <span>Scrappy</span>
+                  <span>Flexible</span>
+                  <span>Standard</span>
+                  <span>Let&rsquo;s Talk</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <div class="step-label">
+                <span class="step-num">5</span>
+                <div>
+                  <h3>Tell us the scenario</h3>
+                  <p>Rough notes are perfect! Your draft stays saved in your browser.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="userName">Your name or handle</label>
+                  <input type="text" id="userName" placeholder="e.g. Sam / IndieMaker" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="userContact">Email or Discord/handle</label>
+                  <input type="text" id="userContact" placeholder="you@domain.com or @handle" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="userIdea">What weird workflow, harness, or model are we shaping?</label>
+                <textarea id="userIdea" rows="3" placeholder="Example: We want a custom harness engine that routes incoming tickets through a lightly fine-tuned local model, runs two validation workflows, and lives on a modest VM..."></textarea>
+              </div>
+            </div>
+          </form>
+
+          <!-- Sticky Live Deal Summary -->
+          <aside class="deal-summary" aria-label="Live negotiation summary">
+            <div class="summary-card">
+              <div class="summary-head">
+                <div>
+                  <span class="summary-eyebrow">Live Sketch</span>
+                  <h3>PetPig Deal Card</h3>
+                </div>
+                <span class="summary-badge" id="dealMoodBadge">Negotiable</span>
+              </div>
+
+              <div class="summary-section">
+                <span class="summary-label">Selected Tracks (<span id="summaryServiceCount">1</span>)</span>
+                <div class="summary-chips" id="summaryServices"></div>
+              </div>
+
+              <div class="summary-grid">
+                <div class="summary-stat">
+                  <span class="summary-label">Side Compute</span>
+                  <strong id="summaryVm">None / My Infra</strong>
+                </div>
+                <div class="summary-stat">
+                  <span class="summary-label">Style</span>
+                  <strong id="summaryCollab">One-Off Sprint</strong>
+                </div>
+                <div class="summary-stat">
+                  <span class="summary-label">Typical Rhythm</span>
+                  <strong id="summaryRhythm">1&ndash;2 weeks</strong>
+                </div>
+                <div class="summary-stat">
+                  <span class="summary-label">Trade-Off Levers</span>
+                  <strong id="summaryLevers">Scope &amp; handoff</strong>
+                </div>
+              </div>
+
+              <div class="brief-preview-wrap">
+                <div class="brief-header">
+                  <span class="summary-label">Ready-to-send brief</span>
+                  <button type="button" class="mini-copy-btn" id="copyBriefBtn">Copy Brief</button>
+                </div>
+                <pre class="brief-preview" id="briefPreview"></pre>
+              </div>
+
+              <div class="summary-actions">
+                <button type="button" class="btn btn-primary btn-block" id="submitSketchBtn">
+                  Save &amp; Preview Proposal Sketch ✨
+                </button>
+                <div class="summary-sub-actions">
+                  <button type="button" class="text-btn" id="viewSavedBtn">Saved sketches (<span id="savedCount">0</span>)</button>
+                  <button type="button" class="text-btn" id="resetBuilderBtn">Reset</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section container" id="how">
+      <div class="section-head">
+        <span class="section-tag">Zero Drama Process</span>
+        <h2 class="section-title">How a negotiable <span class="gradient-text">build flows.</span></h2>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-bubble">01</div>
+          <h3>Pitch the Idea</h3>
+          <p>Drop a messy paragraph, a sketch, or a dream workflow. No polished RFP required.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-bubble">02</div>
+          <h3>Haggle Kindly</h3>
+          <p>We balance scope, model/VM size, and pacing until the deal feels fair for both sides.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-bubble">03</div>
+          <h3>Build the Engine</h3>
+          <p>Hands-on workflows, harness plumbing, configs, or fine-tunes with regular live peeks.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-bubble">04</div>
+          <h3>Keep or Float Along</h3>
+          <p>Take every config &amp; repo with you, or park it happily on one of our cozy side VMs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest FAQ -->
+    <section class="section container" id="faq">
+      <div class="section-head">
+        <span class="section-tag">Honest Answers</span>
+        <h2 class="section-title">Questions folks <span class="gradient-text">actually ask.</span></h2>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Why is it called a &ldquo;Farm&rdquo; if your VMs are modest?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Because the farm is about <strong>variety and craft</strong>, not warehouse-scale hardware! PetPigFarm grows and tends many different AI models (configs, quantized local picks, LoRA adapters), many different engines (harnesses, workflows, eval runners, queues), and many custom services under one roof&mdash;so you can mix the right combo instead of buying one giant rigid tool.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Wait&mdash;how big are your VMs and AI resources?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Intentionally modest! We aren&rsquo;t competing with AWS, GCP, or giant GPU clouds. Think cozy sandbox boxes, lightweight app VMs, and small-batch AI sidecar slots meant to pair with custom workflows and services. If you outgrow our farm, we help you move smoothly to your own cloud.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>What does &ldquo;negotiable&rdquo; actually mean in practice?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Instead of locking you into rigid silver/gold/enterprise boxes, we talk about what matters most: budget, timeline, scope depth, whether you want hosting on the side, or whether you prefer a pair-build handoff. Trim a feature, stretch a deadline, or bundle a side VM&mdash;we&rsquo;ll find a shape that clicks.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>What&rsquo;s an &ldquo;engine for AI harnesses and applications&rdquo;?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>It&rsquo;s the dependable scaffolding that turns a raw model into a useful app: tool-calling loops, structured JSON validation, retries, memory/context assembly, multi-step routing, guardrails, and evaluation harnesses so you can test changes before shipping.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>How do custom AI model config and fine-tuning work?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>First we dial in smart configurations&mdash;choosing the right base model, quantization, sampling parameters, and prompt/context templates. When config alone isn&rsquo;t enough, we shape a clean dataset and run focused LoRA/SFT fine-tuning with clear before-and-after checks.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Do I own the workflows, configs, and adapters you make?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Yes&mdash;ownership and portability are agreed up front, and our default is simple: the custom configs, workflow code, harness engines, and fine-tuned adapters we build for you belong with you, with zero lock-in traps.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Can we start with just a tiny experiment?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Absolutely! Weird little proofs-of-concept are some of our favorite gigs. Use the Negotiate Builder above, pick &ldquo;Weird Experiment,&rdquo; copy the brief, and say hi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="section container cta-section">
+      <div class="cta-banner">
+        <div class="cta-clouds" aria-hidden="true"></div>
+        <span class="section-tag tag-invert">Ready When You Are</span>
+        <h2>Got a weird workflow or AI idea? Let&rsquo;s float it together.</h2>
+        <p>Start with a quick negotiable sketch&mdash;no pressure, no bloated pricing deck, just cute clouds and serious custom plumbing.</p>
+        <div class="cta-buttons">
+          <a href="#negotiate" class="btn btn-white btn-lg">Build Your Sketch</a>
+          <a href="mailto:hello@petpigfarm.cloud" class="btn btn-ghost-light btn-lg">hello@petpigfarm.cloud</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-badge small" aria-hidden="true">☁️</span>
+          <span class="brand-text">PetPig<span class="gradient-text">Farm</span></span>
+        </a>
+        <p>A farm of many AI models, many engines, many custom services &amp; cozy side VMs. Modest on mega-hardware, rich in variety, negotiable by default.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <a href="#services">Services</a>
+          <a href="#side-offerings">VMs &amp; AI on the Side</a>
+          <a href="#scenarios">Example Scenarios</a>
+        </div>
+        <div>
+          <h4>Work Together</h4>
+          <a href="#negotiate">Deal Builder</a>
+          <a href="#how">How It Works</a>
+          <a href="#faq">Honest FAQ</a>
+        </div>
+        <div>
+          <h4>Say Hi</h4>
+          <a href="mailto:hello@petpigfarm.cloud">hello@petpigfarm.cloud</a>
+          <span class="footer-note">Placeholder contact for demo</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 PetPigFarm. Fluffy cloud energy, serious custom engines.</span>
+      <a href="#top" class="back-top-btn" id="backTopBtn">Float to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Scenario Blueprint Modal -->
+  <div class="modal-backdrop" id="scenarioModal" hidden role="dialog" aria-modal="true" aria-labelledby="scenarioModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeScenarioModal" aria-label="Close blueprint modal">&times;</button>
+      <div id="scenarioModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Saved Sketches / Proposal Modal -->
+  <div class="modal-backdrop" id="savedModal" hidden role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+    <div class="modal-card modal-wide">
+      <button type="button" class="modal-close" id="closeSavedModal" aria-label="Close saved sketches modal">&times;</button>
+      <div class="modal-header-row">
+        <div>
+          <span class="section-tag">Browser Drafts</span>
+          <h3 id="savedModalTitle">Saved Proposal Sketches</h3>
+          <p class="modal-sub">Stored locally in your browser so you never lose a good deal idea. When served through <code>server.py</code>, saving also posts to the local proposal inbox; otherwise sketches stay browser-only.</p>
+        </div>
+      </div>
+      <div id="savedList" class="saved-list"></div>
+      <div class="modal-footer-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="clearSavedBtn">Clear All Saved</button>
+        <button type="button" class="btn btn-primary btn-sm" id="doneSavedBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
