@@ -54,7 +54,7 @@
   const SCENARIOS = [
     {
       id: "triage-harness",
-      emoji: "🧵",
+      icon: "workflow",
       title: "Multi-Tool Triage Harness",
       categories: ["harness", "workflows"],
       stripe: "s-blurple",
@@ -72,7 +72,7 @@
     },
     {
       id: "tuned-support-model",
-      emoji: "🧪",
+      icon: "flask-conical",
       title: "Niche Fine-Tuned Tone Model",
       categories: ["finetune", "side-vm"],
       stripe: "s-pink",
@@ -90,7 +90,7 @@
     },
     {
       id: "nightly-glue-flow",
-      emoji: "🫧",
+      icon: "droplets",
       title: "Nightly Data-to-Webhook Workflow",
       categories: ["workflows", "side-vm"],
       stripe: "s-mix",
@@ -108,7 +108,7 @@
     },
     {
       id: "config-pack-rescue",
-      emoji: "🎛️",
+      icon: "sliders-horizontal",
       title: "Local AI Config & Prompt Rescue",
       categories: ["finetune", "harness"],
       stripe: "s-blurple",
@@ -126,7 +126,7 @@
     },
     {
       id: "mini-saas-console",
-      emoji: "🪞",
+      icon: "layout-dashboard",
       title: "Internal Mini-SaaS Control Panel",
       categories: ["workflows", "side-vm"],
       stripe: "s-pink",
@@ -144,7 +144,7 @@
     },
     {
       id: "eval-sandbox-rig",
-      emoji: "🧩",
+      icon: "puzzle",
       title: "AI Harness Eval & Replay Rig",
       categories: ["harness", "finetune"],
       stripe: "s-mix",
@@ -165,7 +165,7 @@
   const FARM_STALLS = {
     models: [
       {
-        emoji: "⚡",
+        icon: "zap",
         name: "Fast Router Models",
         tag: "Routing & Triage",
         desc: "Compact, low-latency models tuned to classify, route, tag, and gate work before calling heavier models.",
@@ -173,7 +173,7 @@
         note: "fast router/classifier model"
       },
       {
-        emoji: "🏠",
+        icon: "home",
         name: "Local & Quantized Builds",
         tag: "GGUF / EXL2 / MLX",
         desc: "Right-sized quantized picks with dialed context windows and sampling presets for modest or BYO boxes.",
@@ -181,7 +181,7 @@
         note: "quantized local model configs"
       },
       {
-        emoji: "🧪",
+        icon: "flask-conical",
         name: "LoRA & SFT Adapters",
         tag: "Fine-Tuned",
         desc: "Focused domain adapters trained on curated examples so your model speaks your exact tone and schema.",
@@ -189,7 +189,7 @@
         note: "custom LoRA/SFT fine-tuned adapter"
       },
       {
-        emoji: "📦",
+        icon: "package",
         name: "Structured Output Specialists",
         tag: "JSON & Tools",
         desc: "Models tuned and prompted specifically for reliable tool calls, extraction, and strict schema validation.",
@@ -197,7 +197,7 @@
         note: "structured-output/tool-calling model setup"
       },
       {
-        emoji: "🔁",
+        icon: "repeat",
         name: "Multi-Model Fallback Pairs",
         tag: "Hybrid Mix",
         desc: "Combine cheap/local primaries with stronger backup models so workflows stay resilient and affordable.",
@@ -205,7 +205,7 @@
         note: "multi-model router with fallback chain"
       },
       {
-        emoji: "👁️",
+        icon: "eye",
         name: "Multimodal & Niche Models",
         tag: "Vision / Audio / Embed",
         desc: "Embedding models, document readers, and specialty helpers wired right into your broader workflow farm.",
@@ -215,7 +215,7 @@
     ],
     engines: [
       {
-        emoji: "🧵",
+        icon: "workflow",
         name: "Agentic Harness Engines",
         tag: "Tool Loops",
         desc: "Predictable runtime loops handling tool dispatch, retries, state snapshots, timeouts, and guardrails.",
@@ -223,7 +223,7 @@
         note: "agentic harness engine"
       },
       {
-        emoji: "🔀",
+        icon: "git-branch",
         name: "Workflow & Scenario Runners",
         tag: "Orchestration",
         desc: "Branching step engines, cron schedules, webhook relays, and human-in-the-loop checkpoints.",
@@ -231,7 +231,7 @@
         note: "custom workflow orchestration engine"
       },
       {
-        emoji: "📊",
+        icon: "bar-chart-3",
         name: "Eval & Replay Engines",
         tag: "Testing",
         desc: "Replay real scenarios across multiple models and configs side-by-side before shipping changes.",
@@ -239,7 +239,7 @@
         note: "eval & replay harness engine"
       },
       {
-        emoji: "🧠",
+        icon: "brain",
         name: "Context & Memory Packers",
         tag: "RAG / Prompting",
         desc: "Lean retrieval, chunking, and prompt-assembly engines that keep token budgets calm and accurate.",
@@ -247,7 +247,7 @@
         note: "context-packing & retrieval engine"
       },
       {
-        emoji: "📬",
+        icon: "inbox",
         name: "Queue & Event Workers",
         tag: "Async Glue",
         desc: "Background job engines for rate-limited APIs, batch runs, dead-letter retries, and clean observability.",
@@ -255,7 +255,7 @@
         note: "queue/worker event engine"
       },
       {
-        emoji: "🖥️",
+        icon: "monitor",
         name: "Lightweight App Runtimes",
         tag: "Mini-SaaS",
         desc: "Small web/API engines powering internal control panels, trigger forms, and live job status boards.",
@@ -265,7 +265,7 @@
     ],
     services: [
       {
-        emoji: "🗺️",
+        icon: "map",
         name: "Scenario Design & Mapping",
         tag: "Discovery",
         desc: "Turn messy manual routines or wild product ideas into clean, step-by-step automations and specs.",
@@ -273,7 +273,7 @@
         note: "custom scenario design"
       },
       {
-        emoji: "🎛️",
+        icon: "sliders-horizontal",
         name: "Model Config & Benchmarking",
         tag: "Optimization",
         desc: "Compare multiple base models, decoding settings, prompts, and quant levels to find your sweet spot.",
@@ -281,7 +281,7 @@
         note: "multi-model config benchmarking"
       },
       {
-        emoji: "🧼",
+        icon: "sparkles",
         name: "Dataset Prep & Fine-Tuning",
         tag: "Training",
         desc: "Clean up examples, run focused LoRA/SFT runs, and ship clear before-and-after eval notes.",
@@ -289,7 +289,7 @@
         note: "dataset cleanup & LoRA fine-tuning"
       },
       {
-        emoji: "🔌",
+        icon: "plug",
         name: "Cross-App Glue & Webhooks",
         tag: "Integration",
         desc: "Stitch together mismatched APIs, bots, spreadsheets, CRMs, and internal scripts cleanly.",
@@ -297,7 +297,7 @@
         note: "cross-app API & webhook integration"
       },
       {
-        emoji: "🪞",
+        icon: "layout-dashboard",
         name: "Bespoke Mini-SaaS Builds",
         tag: "Interfaces",
         desc: "Friendly dashboards and operator consoles so non-terminal teammates can steer your engines.",
@@ -305,7 +305,7 @@
         note: "custom operator dashboard / mini-SaaS"
       },
       {
-        emoji: "🩺",
+        icon: "stethoscope",
         name: "Rescue, Audits & Retainers",
         tag: "Ongoing",
         desc: "Untangle brittle AI setups, swap models/engines as tech shifts, or pair-build alongside your team.",
@@ -316,11 +316,11 @@
   };
 
   const PIG_QUIPS = [
-    "Oink! Tending many models, engines & services ☁️",
-    "Boop accepted. +10% blurple sparkle ✨",
-    "A farm of choices, a cozy cloud of comfort 💜",
-    "Mix three engines & two models? We can haggle! 🐷",
-    "Pink cloud vibes & multi-model harness plumbing 🫧"
+    { text: "Oink! Tending many models, engines & services", icon: "cloud" },
+    { text: "Boop accepted. +10% blurple sparkle", icon: "sparkles" },
+    { text: "A farm of choices, a cozy cloud of comfort", icon: "heart" },
+    { text: "Mix three engines & two models? We can haggle!", icon: "smile" },
+    { text: "Pink cloud vibes & multi-model harness plumbing", icon: "droplets" }
   ];
 
   const STORAGE_DRAFT_KEY = "petpigfarm_deal_draft_v1";
@@ -348,12 +348,22 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-  function showToast(message) {
+  function renderIcons(root) {
+    if (!window.lucide?.createIcons) return;
+    if (root) {
+      window.lucide.createIcons({ root });
+    } else {
+      window.lucide.createIcons();
+    }
+  }
+
+  function showToast(message, iconName = "sparkles") {
     const stack = $("#toastStack");
     const toast = document.createElement("div");
     toast.className = "toast";
-    toast.textContent = message;
+    toast.innerHTML = `<i data-lucide="${escapeHtml(iconName)}" aria-hidden="true"></i><span>${escapeHtml(message)}</span>`;
     stack.appendChild(toast);
+    renderIcons(toast);
     window.setTimeout(() => {
       toast.remove();
     }, 3250);
@@ -377,7 +387,10 @@
     const icon = $("#themeIcon");
     const label = $(".theme-label");
     const toggleBtn = $("#themeToggle");
-    if (icon) icon.textContent = next === "twilight" ? "☀️" : "🌙";
+    if (icon) {
+      icon.innerHTML = `<i data-lucide="${next === "twilight" ? "sun" : "moon"}"></i>`;
+      renderIcons(icon);
+    }
     if (label) label.textContent = next === "twilight" ? "Day Cloud" : "Twilight";
     if (toggleBtn) toggleBtn.setAttribute("aria-pressed", String(next === "twilight"));
     try {
@@ -399,7 +412,7 @@
       const current = document.documentElement.getAttribute("data-theme");
       const next = current === "twilight" ? "day" : "twilight";
       applyTheme(next);
-      showToast(next === "twilight" ? "Twilight cloud mode enabled 🌙" : "Cotton-candy day mode enabled ☁️");
+      showToast(next === "twilight" ? "Twilight cloud mode enabled" : "Cotton-candy day mode enabled", next === "twilight" ? "moon" : "cloud");
     });
   }
 
@@ -422,6 +435,55 @@
     window.addEventListener("resize", () => {
       if (window.innerWidth > 980) closeDrawer();
     });
+
+    // Desktop attached Negotiate dropdown (click + hover)
+    $$("[data-nav-dropdown]").forEach((dd) => {
+      const trigger = $(".nav-dropdown-trigger", dd);
+      const menu = $(".nav-dropdown-menu", dd);
+      if (!trigger || !menu) return;
+
+      let hoverOpenedAt = 0;
+      const setOpen = (open) => {
+        dd.classList.toggle("open", open);
+        menu.hidden = !open;
+        trigger.setAttribute("aria-expanded", String(open));
+      };
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!menu.hidden && Date.now() - hoverOpenedAt < 350) {
+          hoverOpenedAt = 0;
+          return;
+        }
+        setOpen(menu.hidden);
+      });
+      dd.addEventListener("mouseenter", () => {
+        if (menu.hidden) hoverOpenedAt = Date.now();
+        setOpen(true);
+      });
+      dd.addEventListener("mouseleave", () => {
+        hoverOpenedAt = 0;
+        setOpen(false);
+      });
+      $$("a", menu).forEach((item) => item.addEventListener("click", () => setOpen(false)));
+      document.addEventListener("click", (e) => {
+        if (!dd.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
+    });
+
+    // Mobile drawer collapsible Negotiate submenu
+    $$("[data-drawer-toggle]").forEach((btn) => {
+      const submenu = btn.nextElementSibling;
+      if (!submenu) return;
+      btn.addEventListener("click", () => {
+        const open = submenu.hidden;
+        submenu.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    });
   }
 
   /* -------------------------------------------
@@ -431,7 +493,7 @@
     const btn = $("#mascotBtn");
     const burstLayer = $("#burstLayer");
     let quipIndex = 0;
-    const emojis = ["☁️", "💜", "💗", "✨", "🫧", "🐷"];
+    const burstIcons = ["cloud", "heart", "sparkles", "star", "zap", "smile"];
 
     btn.addEventListener("click", () => {
       btn.classList.remove("boop");
@@ -447,12 +509,14 @@
         p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
         p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
         p.style.setProperty("--rot", `${(Math.random() - 0.5) * 44}deg`);
-        p.textContent = emojis[i % emojis.length];
+        p.innerHTML = `<i data-lucide="${burstIcons[i % burstIcons.length]}"></i>`;
         burstLayer.appendChild(p);
+        renderIcons(p);
         window.setTimeout(() => p.remove(), 980);
       }
 
-      showToast(PIG_QUIPS[quipIndex % PIG_QUIPS.length]);
+      const quip = PIG_QUIPS[quipIndex % PIG_QUIPS.length];
+      showToast(quip.text, quip.icon);
       quipIndex += 1;
     });
   }
@@ -468,7 +532,7 @@
     grid.innerHTML = stalls.map((stall, idx) => `
       <div class="farm-stall">
         <div class="farm-stall-top">
-          <span class="farm-stall-emoji" aria-hidden="true">${stall.emoji}</span>
+          <span class="stall-icon-badge" aria-hidden="true"><i data-lucide="${escapeHtml(stall.icon)}"></i></span>
           <span class="footprint-pill">${escapeHtml(stall.tag)}</span>
         </div>
         <h4>${escapeHtml(stall.name)}</h4>
@@ -478,6 +542,7 @@
         </button>
       </div>
     `).join("");
+    renderIcons(grid);
 
     $$(".stall-add-btn", grid).forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -497,7 +562,7 @@
         syncBuilderUI();
         saveDraft();
         scrollToSection("#negotiate");
-        showToast(`Queued "${stall.name}" into your farm deal ✨`);
+        showToast(`Queued "${stall.name}" into your farm deal`, "sparkles");
       });
     });
   }
@@ -533,7 +598,7 @@
         <div class="scenario-stripe ${s.stripe}"></div>
         <div class="scenario-body">
           <div class="scenario-top">
-            <span class="scenario-emoji" aria-hidden="true">${s.emoji}</span>
+            <span class="scenario-icon-badge" aria-hidden="true"><i data-lucide="${escapeHtml(s.icon)}"></i></span>
             <span class="footprint-pill">${escapeHtml(s.footprint)}</span>
           </div>
           <h3>${escapeHtml(s.title)}</h3>
@@ -547,6 +612,7 @@
         </div>
       </article>
     `).join("");
+    renderIcons(grid);
 
     $$("[data-open-scenario]", grid).forEach((btn) => {
       btn.addEventListener("click", () => openScenarioModal(btn.dataset.openScenario));
@@ -564,7 +630,7 @@
       <div class="blueprint-stack">
         <div>
           <span class="section-tag">${escapeHtml(s.footprint)}</span>
-          <h3 id="scenarioModalTitle" style="font-size:1.75rem;margin-top:0.6rem;">${s.emoji} ${escapeHtml(s.title)}</h3>
+          <h3 id="scenarioModalTitle" style="font-size:1.75rem;margin-top:0.6rem;display:flex;align-items:center;gap:0.55rem;"><span class="scenario-icon-badge" aria-hidden="true"><i data-lucide="${escapeHtml(s.icon)}"></i></span><span>${escapeHtml(s.title)}</span></h3>
           <p style="color:var(--text-muted);margin-top:0.45rem;">${escapeHtml(s.summary)}</p>
         </div>
 
@@ -600,6 +666,7 @@
 
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    renderIcons(body);
 
     $("#loadScenarioPresetBtn").addEventListener("click", () => {
       state.services = [...s.preset.services];
@@ -613,7 +680,7 @@
       saveDraft();
       closeModal(modal);
       scrollToSection("#negotiate");
-      showToast(`Loaded "${s.title}" into your deal card ✨`);
+      showToast(`Loaded "${s.title}" into your deal card`, "sparkles");
     });
 
     $("#closeScenarioInlineBtn").addEventListener("click", () => closeModal(modal));
@@ -805,7 +872,8 @@
     const saved = getSavedSketches();
 
     if (!saved.length) {
-      listEl.innerHTML = `<div class="saved-empty">No saved proposal sketches yet. Shape one in the Deal Builder! ☁️</div>`;
+      listEl.innerHTML = `<div class="saved-empty"><i data-lucide="cloud" class="icon-sm" aria-hidden="true"></i><span>No saved proposal sketches yet. Shape one in the Deal Builder!</span></div>`;
+      renderIcons(listEl);
     } else {
       listEl.innerHTML = saved.map((item, idx) => `
         <div class="saved-item">
@@ -827,7 +895,7 @@
       $$("[data-copy-saved]", listEl).forEach((btn) => {
         btn.addEventListener("click", () => {
           const entry = saved[Number(btn.dataset.copySaved)];
-          if (entry) copyText(entry.brief, "Saved brief copied! 📋");
+          if (entry) copyText(entry.brief, "Saved brief copied!");
         });
       });
 
@@ -843,6 +911,7 @@
 
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    renderIcons(body);
   }
 
   async function copyText(text, successMsg) {
@@ -988,7 +1057,7 @@
         syncBuilderUI();
         saveDraft();
         scrollToSection("#negotiate");
-        showToast(`Added "${SERVICE_META[key].short}" to your deal card 💜`);
+        showToast(`Added "${SERVICE_META[key].short}" to your deal card`, "heart");
       });
     });
 
@@ -999,13 +1068,13 @@
         syncBuilderUI();
         saveDraft();
         scrollToSection("#negotiate");
-        showToast(`Selected "${VM_META[state.vm].label}" on the side ☁️`);
+        showToast(`Selected "${VM_META[state.vm].label}" on the side`, "cloud");
       });
     });
 
     // Copy brief
     $("#copyBriefBtn").addEventListener("click", () => {
-      copyText(buildBriefText(), "Negotiation brief copied to clipboard! 📋");
+      copyText(buildBriefText(), "Negotiation brief copied to clipboard!");
     });
 
     // Save sketch
@@ -1044,8 +1113,8 @@
         setSavedSketches(saved.slice(0, 10));
         renderSavedModal();
         showToast(delivery.delivered
-          ? "Proposal sketch sent to the local backend & saved ✨"
-          : "Proposal sketch saved locally! Server copy unavailable — copy & share when ready ✨");
+          ? "Proposal sketch sent to the local backend & saved"
+          : "Proposal sketch saved locally! Copy & share when ready", "sparkles");
       } finally {
         button.disabled = false;
       }
@@ -1069,7 +1138,7 @@
       state.idea = "";
       syncBuilderUI();
       saveDraft();
-      showToast("Deal builder reset to a fresh cloud 🫧");
+      showToast("Deal builder reset to a fresh cloud", "droplets");
     });
 
     syncBuilderUI();
@@ -1179,10 +1248,11 @@
     function updateCounter() {
       if (!counterBtn || !counterText) return;
       const parts = [];
-      if (poppedCount > 0) parts.push(`🫧 ${poppedCount} popped`);
-      if (poofedCount > 0) parts.push(`☁️ ${poofedCount} poofed`);
+      if (poppedCount > 0) parts.push(`<i data-lucide="droplets" class="icon-xs" aria-hidden="true"></i> ${poppedCount} popped`);
+      if (poofedCount > 0) parts.push(`<i data-lucide="cloud" class="icon-xs" aria-hidden="true"></i> ${poofedCount} poofed`);
       if (!parts.length) return;
-      counterText.textContent = parts.join(" • ");
+      counterText.innerHTML = parts.join(" &bull; ");
+      renderIcons(counterText);
       counterBtn.hidden = false;
       counterBtn.classList.remove("bump");
       void counterBtn.offsetWidth;
@@ -1269,9 +1339,9 @@
       updateCounter();
 
       if (poppedCount === 1 && poofedCount === 0) {
-        showToast("Pop! Keep clicking floating bubbles & clouds 🫧");
+        showToast("Pop! Keep clicking floating bubbles & clouds", "droplets");
       } else if (poppedCount === 10) {
-        showToast("10 bubbles popped! Certified cloud flipper ✨");
+        showToast("10 bubbles popped! Certified cloud flipper", "sparkles");
       }
 
       window.setTimeout(() => {
@@ -1318,7 +1388,7 @@
       updateCounter();
 
       if (poofedCount === 1) {
-        showToast("Poof! That cloud went full cotton-candy mist ☁️");
+        showToast("Poof! That cloud went full cotton-candy mist", "cloud");
       }
 
       window.setTimeout(() => {
@@ -1375,7 +1445,7 @@
         }
         // Also bring back any respawning clouds right away
         $$(".cloud-drift.respawning", layer).forEach((c) => c.classList.remove("respawning"));
-        showToast("Fresh wave of bubbles & clouds released! 🫧☁️");
+        showToast("Fresh wave of bubbles & clouds released!", "cloud");
       });
     }
   }
@@ -1393,4 +1463,6 @@
   initModals();
   initBuilder();
   initFaq();
+  renderIcons();
+  window.addEventListener("load", () => renderIcons());
 })();

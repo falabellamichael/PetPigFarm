@@ -124,12 +124,22 @@
       .replace(/'/g, "&#39;");
   }
 
-  function showToast(message) {
+  function renderIcons(root) {
+    if (!window.lucide?.createIcons) return;
+    if (root) {
+      window.lucide.createIcons({ root });
+    } else {
+      window.lucide.createIcons();
+    }
+  }
+
+  function showToast(message, iconName = "sparkles") {
     const stack = $("#toastStack");
     const toast = document.createElement("div");
     toast.className = "toast";
-    toast.textContent = message;
+    toast.innerHTML = `<i data-lucide="${escapeHtml(iconName)}" aria-hidden="true"></i><span>${escapeHtml(message)}</span>`;
     stack.appendChild(toast);
+    renderIcons(toast);
     window.setTimeout(() => toast.remove(), 3250);
   }
 
@@ -277,7 +287,11 @@
     const apply = (t) => {
       const next = t === "twilight" ? "twilight" : "day";
       document.documentElement.setAttribute("data-theme", next);
-      $("#themeIcon").textContent = next === "twilight" ? "☀️" : "🌙";
+      const iconEl = $("#themeIcon");
+      if (iconEl) {
+        iconEl.innerHTML = `<i data-lucide="${next === "twilight" ? "sun" : "moon"}"></i>`;
+        renderIcons(iconEl);
+      }
       const lbl = $(".theme-label");
       if (lbl) lbl.textContent = next === "twilight" ? "Day Cloud" : "Twilight";
       $("#themeToggle").setAttribute("aria-pressed", String(next === "twilight"));
@@ -297,6 +311,55 @@
       const open = drawer.hidden;
       drawer.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    // Desktop attached Negotiate dropdown (click + hover)
+    $$("[data-nav-dropdown]").forEach((dd) => {
+      const trigger = $(".nav-dropdown-trigger", dd);
+      const menu = $(".nav-dropdown-menu", dd);
+      if (!trigger || !menu) return;
+
+      let hoverOpenedAt = 0;
+      const setOpen = (open) => {
+        dd.classList.toggle("open", open);
+        menu.hidden = !open;
+        trigger.setAttribute("aria-expanded", String(open));
+      };
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!menu.hidden && Date.now() - hoverOpenedAt < 350) {
+          hoverOpenedAt = 0;
+          return;
+        }
+        setOpen(menu.hidden);
+      });
+      dd.addEventListener("mouseenter", () => {
+        if (menu.hidden) hoverOpenedAt = Date.now();
+        setOpen(true);
+      });
+      dd.addEventListener("mouseleave", () => {
+        hoverOpenedAt = 0;
+        setOpen(false);
+      });
+      $$("a", menu).forEach((item) => item.addEventListener("click", () => setOpen(false)));
+      document.addEventListener("click", (e) => {
+        if (!dd.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
+    });
+
+    // Mobile drawer collapsible Negotiate submenu
+    $$("[data-drawer-toggle]").forEach((btn) => {
+      const submenu = btn.nextElementSibling;
+      if (!submenu) return;
+      btn.addEventListener("click", () => {
+        const open = submenu.hidden;
+        submenu.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+      });
     });
   }
 
@@ -619,7 +682,7 @@
     sheet.innerHTML = `
       <header class="report-head ${isFinished ? "report-finished" : ""}">
         <div>
-          <span class="report-stamp">${isFinished ? "✓ FINALIZED ASKING REPORT" : "DRAFT NEGOTIATION REPORT"}</span>
+          <span class="report-stamp">${isFinished ? `<i data-lucide="check-circle-2" class="icon-xs" aria-hidden="true"></i> FINALIZED ASKING REPORT` : `<i data-lucide="file-text" class="icon-xs" aria-hidden="true"></i> DRAFT NEGOTIATION REPORT`}</span>
           <h2>${escapeHtml(rec.title)}</h2>
           <p class="report-meta">
             ID: <code>${escapeHtml(rec.id)}</code> &bull;
@@ -725,6 +788,7 @@
         </ul>
       </section>
     `;
+    renderIcons(sheet);
   }
 
   function renderActivity(rec) {
@@ -964,7 +1028,7 @@
       close();
       switchWbTab("terms");
       renderAll();
-      showToast(`Added "${draft.title}" to negotiations ✨`);
+      showToast(`Added "${draft.title}" to negotiations`, "sparkles");
     });
   }
 
@@ -1008,7 +1072,7 @@
       const rec = getActive();
       if (!rec) return;
       const synced = await persistCurrentForm(rec, { logText: "Updated negotiation terms & scope details." });
-      showToast(synced ? "Saved changes & synced to backend ✨" : "Saved changes in browser drafts ✨");
+      showToast(synced ? "Saved changes & synced to backend" : "Saved changes in browser drafts", "sparkles");
     });
 
     $("#finishBuildReportBtn").addEventListener("click", async () => {
@@ -1020,7 +1084,7 @@
       });
       switchWbTab("report");
       renderReport(rec);
-      showToast(synced ? "Finalized & report built (synced to backend)! 📄✨" : "Finalized & thorough report built! 📄✨");
+      showToast(synced ? "Finalized & report built (synced to backend)!" : "Finalized & thorough report built!", "file-text");
     });
 
     $("#wbJumpReportBtn").addEventListener("click", () => {
@@ -1063,14 +1127,14 @@
     $("#copyMdReportBtn").addEventListener("click", () => {
       const rec = getActive();
       if (!rec) return;
-      copyText(buildMarkdownReport(rec), "Copied Markdown report! 📋");
+      copyText(buildMarkdownReport(rec), "Copied Markdown report!");
     });
 
     $("#downloadMdReportBtn").addEventListener("click", () => {
       const rec = getActive();
       if (!rec) return;
       downloadFile(`petpigfarm-negotiation-${rec.id}.md`, buildMarkdownReport(rec), "text/markdown;charset=utf-8");
-      showToast("Downloaded .md report 📄");
+      showToast("Downloaded .md report", "download");
     });
 
     $("#downloadJsonReportBtn").addEventListener("click", () => {
@@ -1098,4 +1162,6 @@
   initQuickAdd();
   initEvents();
   loadNegotiations();
+  renderIcons();
+  window.addEventListener("load", () => renderIcons());
 })();

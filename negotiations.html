@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body class="neg-page">
   <!-- Ambient animated sky -->
@@ -19,9 +19,9 @@
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
-    <span class="bg-sparkle s1">✦</span>
-    <span class="bg-sparkle s3">✦</span>
-    <span class="bg-sparkle s5">✦</span>
+    <span class="bg-sparkle s1"><i data-lucide="sparkle"></i></span>
+    <span class="bg-sparkle s3"><i data-lucide="sparkle"></i></span>
+    <span class="bg-sparkle s5"><i data-lucide="sparkle"></i></span>
   </div>
 
   <!-- Header -->
@@ -45,12 +45,27 @@
         <a href="index.html">Home</a>
         <a href="index.html#farm">The Farm</a>
         <a href="index.html#services">Services</a>
-        <a href="negotiations.html" class="nav-active" aria-current="page">Negotiations</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-dropdown-trigger nav-active" aria-haspopup="true" aria-expanded="false">
+            <span>Negotiate</span>
+            <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu" hidden>
+            <a href="index.html#negotiate" class="nav-dropdown-item" role="menuitem">
+              <strong>Quick Deal</strong>
+              <span>Shape a sketch &amp; copy brief</span>
+            </a>
+            <a href="negotiations.html" class="nav-dropdown-item is-current" role="menuitem" aria-current="page">
+              <strong>Plan Page</strong>
+              <span>Manage asks &amp; finished reports</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <div class="nav-actions">
         <button type="button" class="icon-pill" id="themeToggle" aria-pressed="false" aria-label="Toggle Twilight mode" title="Switch Day / Twilight cloud mode">
-          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-icon" id="themeIcon" aria-hidden="true"><i data-lucide="moon"></i></span>
           <span class="theme-label">Twilight</span>
         </button>
         <a href="index.html#negotiate" class="btn btn-primary btn-sm nav-cta">+ New Deal</a>
@@ -64,7 +79,16 @@
       <a href="index.html" class="drawer-link">Home</a>
       <a href="index.html#farm" class="drawer-link">The Farm Roster</a>
       <a href="index.html#services" class="drawer-link">Services</a>
-      <a href="negotiations.html" class="drawer-link">Negotiations Desk</a>
+      <div class="drawer-group">
+        <button type="button" class="drawer-link drawer-group-toggle" aria-expanded="false" data-drawer-toggle>
+          <span>Negotiate</span>
+          <svg class="nav-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="drawer-submenu" hidden>
+          <a href="index.html#negotiate" class="drawer-sublink">Quick Deal</a>
+          <a href="negotiations.html" class="drawer-sublink">Plan Page</a>
+        </div>
+      </div>
       <a href="index.html#negotiate" class="btn btn-primary drawer-cta">+ Start New Deal</a>
     </div>
   </header>
@@ -86,7 +110,7 @@
       </div>
       <div class="neg-hero-actions">
         <button type="button" class="btn btn-primary" id="quickAddBtn">+ Quick Add Negotiation</button>
-        <button type="button" class="btn btn-secondary" id="refreshInboxBtn">↻ Refresh</button>
+        <button type="button" class="btn btn-secondary" id="refreshInboxBtn"><i data-lucide="refresh-cw" class="icon-xs" aria-hidden="true"></i> Refresh</button>
       </div>
     </section>
 
@@ -143,7 +167,7 @@
       <!-- Right: Workbench & Thorough Finished Report -->
       <section class="neg-detail bubble-card" id="negDetail" aria-label="Negotiation details and report">
         <div class="neg-empty-state" id="negEmptyDetail">
-          <div class="empty-emoji" aria-hidden="true">☁️</div>
+          <div class="empty-emoji" aria-hidden="true"><span class="side-icon-badge"><i data-lucide="cloud"></i></span></div>
           <h3>Select or add a negotiation</h3>
           <p>Choose an ask on the left to shape counter-terms and generate a thorough finished report, or add a new negotiation right now.</p>
           <div class="hero-cta-row" style="justify-content:center;margin-top:0.6rem;">
@@ -166,7 +190,7 @@
             </div>
             <div class="wb-head-actions">
               <button type="button" class="btn btn-primary btn-sm" id="finishBuildReportBtn">
-                Mark Finished &amp; Report ✨
+                Mark Finished &amp; Report <i data-lucide="sparkles" class="icon-xs" aria-hidden="true"></i>
               </button>
               <button type="button" class="btn btn-secondary btn-sm" id="wbDeleteBtn">Delete</button>
             </div>
@@ -174,9 +198,9 @@
 
           <!-- Workbench Tabs -->
           <div class="wb-tabs" role="tablist" aria-label="Negotiation views">
-            <button type="button" class="farm-tab active" data-wb-tab="terms" role="tab" aria-selected="true">🤝 Negotiate &amp; Terms</button>
-            <button type="button" class="farm-tab" data-wb-tab="report" role="tab" aria-selected="false">📄 Thorough Report</button>
-            <button type="button" class="farm-tab" data-wb-tab="log" role="tab" aria-selected="false">🕒 Activity Log</button>
+            <button type="button" class="farm-tab active" data-wb-tab="terms" role="tab" aria-selected="true"><i data-lucide="handshake" class="icon-xs" aria-hidden="true"></i> Negotiate &amp; Terms</button>
+            <button type="button" class="farm-tab" data-wb-tab="report" role="tab" aria-selected="false"><i data-lucide="file-text" class="icon-xs" aria-hidden="true"></i> Thorough Report</button>
+            <button type="button" class="farm-tab" data-wb-tab="log" role="tab" aria-selected="false"><i data-lucide="clock" class="icon-xs" aria-hidden="true"></i> Activity Log</button>
           </div>
 
           <!-- Tab 1: Negotiate & Terms -->
@@ -296,10 +320,10 @@
           <!-- Tab 2: Thorough Report -->
           <div class="wb-panel" id="panelReport" role="tabpanel" hidden>
             <div class="report-toolbar no-print">
-              <button type="button" class="btn btn-primary btn-sm" id="copyMdReportBtn">Copy Markdown</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="downloadMdReportBtn">Download .md</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="downloadJsonReportBtn">Download .json</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="printReportBtn">Print / Save PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" id="copyMdReportBtn"><i data-lucide="copy" class="icon-xs" aria-hidden="true"></i> Copy Markdown</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadMdReportBtn"><i data-lucide="download" class="icon-xs" aria-hidden="true"></i> Download .md</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadJsonReportBtn"><i data-lucide="download" class="icon-xs" aria-hidden="true"></i> Download .json</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="printReportBtn"><i data-lucide="printer" class="icon-xs" aria-hidden="true"></i> Print / Save PDF</button>
             </div>
             <article class="report-sheet" id="reportSheet"></article>
           </div>
@@ -382,6 +406,7 @@
   <!-- Toast Container -->
   <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="negotiations.js?v=1"></script>
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="negotiations.js?v=4"></script>
 </body>
 </html>
