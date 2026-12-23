@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <!-- Ambient animated gradient sky, orbs & twinkling sparkles -->
@@ -27,12 +27,61 @@
     <span class="bg-sparkle s6"><i data-lucide="sparkle"></i></span>
   </div>
 
-  <!-- Poofable drifting clouds & poppable rising bubbles layer (hit-tested in script.js so buttons/links never get blocked) -->
+  <!-- Poofable sculptural SVG drifting clouds & poppable rising bubbles layer -->
   <div class="bubble-layer" id="bubbleLayer" aria-hidden="true">
-    <div class="cloud-drift cloud-drift-1"></div>
-    <div class="cloud-drift cloud-drift-2"></div>
-    <div class="cloud-drift cloud-drift-3"></div>
-    <div class="cloud-drift cloud-drift-4"></div>
+    <svg class="cloud-drift cloud-drift-1" viewBox="0 0 210 92" fill="none">
+      <defs>
+        <linearGradient id="skyCloudGrad1" x1="0" y1="0" x2="0.15" y2="1">
+          <stop offset="0%" class="cloud-stop-top"/>
+          <stop offset="62%" class="cloud-stop-mid"/>
+          <stop offset="100%" class="cloud-stop-bot"/>
+        </linearGradient>
+      </defs>
+      <path d="M40 82h130c18 0 32-12.5 32-28.5 0-14.2-11.2-26-25.8-27.9C170.8 11.4 156.4 2 139.5 2c-14.2 0-26.9 6.7-34.4 17.1-5.2-3.3-11.5-5.1-18.3-5.1-17.8 0-32.4 13.1-34.2 29.8C34.2 45.4 20 58.2 20 73.5 20 78.3 28.8 82 40 82z" fill="url(#skyCloudGrad1)"/>
+      <path d="M111 22c7-9.5 18.5-14 31-13 10.5.9 19.5 6.4 24.5 14.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
+      <path d="M58 34c4.5-8 13-13 23-13 5 0 9.6 1.3 13.5 3.6" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.58"/>
+      <ellipse cx="105" cy="76" rx="74" ry="5.5" fill="var(--cloud-under)" opacity="0.34"/>
+    </svg>
+
+    <svg class="cloud-drift cloud-drift-2" viewBox="0 0 186 82" fill="none">
+      <defs>
+        <linearGradient id="skyCloudGrad2" x1="0.1" y1="0" x2="0.2" y2="1">
+          <stop offset="0%" class="cloud-stop-top"/>
+          <stop offset="60%" class="cloud-stop-mid"/>
+          <stop offset="100%" class="cloud-stop-bot-pink"/>
+        </linearGradient>
+      </defs>
+      <path d="M34 74h118c16 0 28-11 28-24.5 0-12.4-9.8-22.7-22.8-24.2C151.4 11.2 137.4 2 121 2c-16.5 0-30.6 9.6-36.4 23.3-4.2-1.8-8.9-2.8-13.9-2.8-16.2 0-29.5 11.5-31.3 26.2C24.8 50.4 14 60.5 14 70.2 14 72.5 22.8 74 34 74z" fill="url(#skyCloudGrad2)"/>
+      <path d="M94 21c6-9.2 16.2-13.5 27.8-12.8 10 .6 18.4 5.8 23.2 13.8" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" opacity="0.72"/>
+      <ellipse cx="94" cy="69" rx="64" ry="4.5" fill="var(--cloud-under-pink)" opacity="0.32"/>
+    </svg>
+
+    <svg class="cloud-drift cloud-drift-3" viewBox="0 0 236 96" fill="none">
+      <defs>
+        <linearGradient id="skyCloudGrad3" x1="0" y1="0" x2="0.1" y2="1">
+          <stop offset="0%" class="cloud-stop-top"/>
+          <stop offset="58%" class="cloud-stop-mid"/>
+          <stop offset="100%" class="cloud-stop-bot"/>
+        </linearGradient>
+      </defs>
+      <path d="M42 86h152c19.5 0 34-13 34-29.5 0-15.2-12.4-27.7-28.4-29.2-5.4-14.2-19.6-24.3-36.4-24.3-13.6 0-25.8 6.5-33 16.5-6.2-4.8-14.2-7.5-22.8-7.5-18.8 0-34.5 13.4-37.1 30.8-2.9-.7-6-1.1-9.3-1.1C38.6 41.7 20 56.5 20 74.5 20 81.2 29.5 86 42 86z" fill="url(#skyCloudGrad3)"/>
+      <path d="M134 21c7-8.8 17.5-12.6 29-11.8 10.6.7 19.6 6 24.8 14.2" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.68"/>
+      <path d="M84 31c5.2-7.6 13.8-12 23.6-12 6 0 11.4 1.7 15.8 4.6" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.54"/>
+      <ellipse cx="118" cy="80" rx="86" ry="5.5" fill="var(--cloud-under)" opacity="0.32"/>
+    </svg>
+
+    <svg class="cloud-drift cloud-drift-4" viewBox="0 0 156 72" fill="none">
+      <defs>
+        <linearGradient id="skyCloudGrad4" x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0%" class="cloud-stop-top"/>
+          <stop offset="60%" class="cloud-stop-mid"/>
+          <stop offset="100%" class="cloud-stop-bot-pink"/>
+        </linearGradient>
+      </defs>
+      <path d="M30 64h96c14 0 24-9.8 24-21.8 0-11.2-8.8-20.4-20.5-21.6C124.2 8.4 111.5 2 97 2 81.5 2 68.5 11.4 63.8 24.4c-3.3-1.2-6.9-1.9-10.8-1.9-14.4 0-26.2 10.2-27.8 23.4C15.5 47.6 8 54.4 8 60.5 8 62.7 17.6 64 30 64z" fill="url(#skyCloudGrad4)"/>
+      <path d="M74 18c5.2-7.6 13.8-11 23.2-10.4 8.2.5 15.2 4.8 19.2 11.4" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" opacity="0.72"/>
+      <ellipse cx="78" cy="59" rx="52" ry="4" fill="var(--cloud-under-pink)" opacity="0.3"/>
+    </svg>
     <span class="bg-bubble b1"></span>
     <span class="bg-bubble b2"></span>
     <span class="bg-bubble b3"></span>
@@ -894,7 +943,7 @@
   <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
 
   <script src="assets/vendor/lucide.min.js"></script>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
   <script src="petpig.js?v=7"></script>
 </body>
 </html>

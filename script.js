@@ -1288,17 +1288,18 @@
         if (rect.width === 0 || rect.height === 0) continue;
         if (parseFloat(getComputedStyle(c).opacity) < 0.08) continue;
 
-        // Generous upper padding to include the rounded ::before / ::after cloud bumps
-        const top = rect.top - rect.height * 0.8;
-        const bottom = rect.bottom + 8;
-        const left = rect.left - 8;
-        const right = rect.right + 8;
+        // Clean SVG silhouette bounding-box hit test with gentle touch padding
+        const top = rect.top + rect.height * 0.08;
+        const bottom = rect.bottom + 4;
+        const left = rect.left - 4;
+        const right = rect.right + 4;
         if (x >= left && x <= right && y >= top && y <= bottom) {
           return {
             cloud: c,
             cx: rect.left + rect.width / 2,
-            cy: rect.top + rect.height * 0.25,
-            width: rect.width
+            cy: rect.top + rect.height * 0.54,
+            width: rect.width,
+            height: rect.height
           };
         }
       }
@@ -1360,26 +1361,41 @@
     }
 
     function poofCloud(hit) {
-      const { cloud, cx, cy, width } = hit;
+      const { cloud, cx, cy, width, height = 72 } = hit;
       const currentTransform = getComputedStyle(cloud).transform;
       cloud.style.setProperty("--poof-transform", currentTransform === "none" ? "scale(1)" : currentTransform);
       cloud.classList.add("poofing");
 
-      // Billow soft cloud puffs outward in a fluffy scatter!
-      const puffs = 8;
+      // Billow layered satin cotton-candy mist puffs outward & upward
+      const puffs = 9;
       for (let i = 0; i < puffs; i++) {
         const puff = document.createElement("span");
-        puff.className = "poof-puff";
-        const sz = 28 + Math.random() * 34;
+        puff.className = i % 2 === 0 ? "poof-puff" : "poof-puff puff-pink";
+        const sz = 30 + Math.random() * 38;
         puff.style.setProperty("--sz", `${sz.toFixed(0)}px`);
-        puff.style.left = `${cx + (Math.random() - 0.5) * width * 0.48}px`;
-        puff.style.top = `${cy + (Math.random() - 0.5) * 26}px`;
-        const angle = (Math.PI * 2 * i) / puffs + (Math.random() - 0.5) * 0.5;
-        const dist = 42 + Math.random() * 68;
+        puff.style.left = `${cx + (Math.random() - 0.5) * width * 0.56}px`;
+        puff.style.top = `${cy + (Math.random() - 0.5) * height * 0.42}px`;
+        const angle = (Math.PI * 2 * i) / puffs + (Math.random() - 0.5) * 0.45;
+        const dist = 42 + Math.random() * 72;
         puff.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-        puff.style.setProperty("--dy", `${Math.sin(angle) * dist - 20}px`);
+        puff.style.setProperty("--dy", `${Math.sin(angle) * dist - 22}px`);
         document.body.appendChild(puff);
-        window.setTimeout(() => puff.remove(), 800);
+        window.setTimeout(() => puff.remove(), 840);
+      }
+
+      // 4 crisp 4-point mini star sparkles popping out of the cloud mist
+      for (let i = 0; i < 4; i++) {
+        const spark = document.createElement("span");
+        spark.className = i % 2 === 0 ? "poof-spark" : "poof-spark spark-blurple";
+        spark.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>`;
+        spark.style.left = `${cx + (Math.random() - 0.5) * width * 0.35}px`;
+        spark.style.top = `${cy + (Math.random() - 0.5) * height * 0.25}px`;
+        const ang = (Math.PI * 2 * i) / 4 + 0.5 + (Math.random() - 0.5) * 0.4;
+        const dist = 54 + Math.random() * 52;
+        spark.style.setProperty("--dx", `${Math.cos(ang) * dist}px`);
+        spark.style.setProperty("--dy", `${Math.sin(ang) * dist - 14}px`);
+        document.body.appendChild(spark);
+        window.setTimeout(() => spark.remove(), 740);
       }
 
       playPoofSound();
