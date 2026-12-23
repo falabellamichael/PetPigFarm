@@ -346,7 +346,17 @@
       document.addEventListener("click", (e) => {
         if (!dd.contains(e.target)) setOpen(false);
       });
-      document.addEventListener("keydown", (e) => {
+      window.addEventListener("petpigfarm:select-negotiation", (e) => {
+      const targetId = e.detail?.id;
+      if (!targetId) return;
+      if (state.items.some((item) => item.id === targetId)) {
+        state.activeId = targetId;
+        renderQueue();
+        renderWorkbench();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") setOpen(false);
       });
     });
@@ -388,6 +398,7 @@
       brief: rec.brief || buildBrief(rec)
     }));
     writeLocalRecords(serialized);
+    window.dispatchEvent(new CustomEvent("petpigfarm:negotiations-changed"));
   }
 
   function hasBackendMeta() {
@@ -551,6 +562,7 @@
         state.activeId = btn.dataset.selectNeg;
         renderQueue();
         renderWorkbench();
+        window.dispatchEvent(new CustomEvent("petpigfarm:highlight-pig", { detail: { id: state.activeId } }));
       });
     });
   }
@@ -1145,6 +1157,16 @@
     });
 
     $("#printReportBtn").addEventListener("click", () => window.print());
+
+    window.addEventListener("petpigfarm:select-negotiation", (e) => {
+      const targetId = e.detail?.id;
+      if (!targetId) return;
+      if (state.items.some((item) => item.id === targetId)) {
+        state.activeId = targetId;
+        renderQueue();
+        renderWorkbench();
+      }
+    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !$("#quickAddModal").hidden) {

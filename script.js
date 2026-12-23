@@ -864,6 +864,7 @@
       /* ignore */
     }
     $("#savedCount").textContent = String(arr.length);
+    window.dispatchEvent(new CustomEvent("petpigfarm:negotiations-changed"));
   }
 
   function renderSavedModal() {
@@ -909,9 +910,7 @@
       });
     }
 
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    renderIcons(body);
+    renderIcons(listEl);
   }
 
   async function copyText(text, successMsg) {
@@ -1092,7 +1091,7 @@
         const delivery = await submitProposalToBackend(buildSubmissionPayload(brief, title));
 
         saved.unshift({
-          id: delivery.id || `local_${Date.now()}`,
+          id: delivery.id || `local_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
           title,
           name: state.name.trim(),
           contact: state.contact.trim(),
@@ -1120,7 +1119,12 @@
       }
     });
 
-    $("#viewSavedBtn").addEventListener("click", renderSavedModal);
+    $("#viewSavedBtn").addEventListener("click", () => {
+      renderSavedModal();
+      const modal = $("#savedModal");
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+    });
 
     $("#clearSavedBtn").addEventListener("click", () => {
       setSavedSketches([]);
