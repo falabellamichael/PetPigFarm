@@ -1,6 +1,6 @@
 # PetPigFarm
 
-A bubbly, blurple-and-pink marketing and interactive scoping webpage for **PetPigFarm** — a negotiable cloud studio built around a **farm of many AI models, many harness and workflow engines, and many custom services**, with modest VMs and AI slots on the side.
+A bubbly, blurple-and-pink marketing and interactive scoping webpage for **PetPigFarm** (*Pig Out on the Cloud*) — a negotiable cloud studio built around a **farm of many AI models, many harness and workflow engines, and many custom services**, featuring our flagship **[SignalREACH / REACH Subscription Plus](https://www.signalreach.ca/)** (CAD $25/mo tax-included unlimited AI), modest VMs and AI slots on the side, and an official infrastructure partnership with **[Resolvo Cloud](https://resolvocloud.com)** for big Private Cloud VPS, LXC Containers, Dedicated Bare-Metal, Colocation, Web Hosting & Domains.
 
 ## Structure
 

@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA_FILE = ROOT / "data" / "proposals.jsonl"
 MAX_BODY_BYTES = 24 * 1024
 
-VALID_SERVICES = {"workflows", "harness", "config", "finetune", "saas", "advisory"}
-VALID_VMS = {"byo", "sandbox", "modest", "ai-sidecar", "combo"}
+VALID_SERVICES = {"workflows", "harness", "config", "finetune", "saas", "advisory", "reach"}
+VALID_VMS = {"byo", "sandbox", "modest", "ai-sidecar", "combo", "resolvo"}
 VALID_COLLABS = {"sprint", "retainer", "pair", "experiment"}
 VALID_STATUSES = {"new", "negotiating", "ready", "finished", "archived"}
 PROPOSAL_ID_RE = re.compile(r"^/api/proposals/(ppf_[a-f0-9]{8,32})$")

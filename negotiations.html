@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body class="neg-page">
   <!-- Ambient animated sky -->
@@ -241,13 +241,14 @@
 
               <div class="form-row">
                 <div class="field">
-                  <label for="wbVmSelect">Side compute / hosting</label>
+                  <label for="wbVmSelect">Side compute / partner hosting</label>
                   <select id="wbVmSelect">
                     <option value="byo">None / My Infra (BYO Cloud)</option>
                     <option value="sandbox">Tiny Sandbox VM</option>
                     <option value="modest">Modest App VM</option>
                     <option value="ai-sidecar">AI Sidecar Slot</option>
                     <option value="combo">VM + AI Sidecar</option>
+                    <option value="resolvo">Resolvo Cloud Partner (VPS / LXC / Dedicated / Web)</option>
                   </select>
                 </div>
                 <div class="field">
@@ -372,13 +373,14 @@
         </div>
         <div class="form-row">
           <div class="field">
-            <label for="qaVm">Side Compute</label>
+            <label for="qaVm">Compute / Partner</label>
             <select id="qaVm">
               <option value="byo">None / My Infra</option>
               <option value="sandbox">Tiny Sandbox VM</option>
               <option value="modest">Modest App VM</option>
               <option value="ai-sidecar">AI Sidecar Slot</option>
               <option value="combo">VM + AI Sidecar</option>
+              <option value="resolvo">Resolvo Cloud Partner</option>
             </select>
           </div>
           <div class="field">
@@ -407,7 +409,7 @@
   <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
 
   <script src="assets/vendor/lucide.min.js"></script>
-  <script src="negotiations.js?v=6"></script>
+  <script src="negotiations.js?v=8"></script>
   <script src="petpig.js?v=12"></script>
 </body>
 </html>

@@ -10,7 +10,8 @@
     config: { label: "AI Model Config & Presets", short: "Model Config" },
     finetune: { label: "Custom Model Fine-Tuning", short: "Fine-Tuning" },
     saas: { label: "Bespoke Mini-SaaS / Dashboard", short: "Mini-SaaS" },
-    advisory: { label: "Architecture / Setup Rescue", short: "Advisory" }
+    advisory: { label: "Architecture / Setup Rescue", short: "Advisory" },
+    reach: { label: "REACH Plus AI Setup (SignalREACH CAD $25/mo Unlimited)", short: "REACH Plus AI" }
   };
 
   const VM_META = {
@@ -18,7 +19,8 @@
     sandbox: { label: "Tiny Sandbox VM", rhythmBonus: 0, note: "Side-hosted testbed & cron runner" },
     modest: { label: "Modest App VM", rhythmBonus: 0, note: "Right-sized host for small app or harness" },
     "ai-sidecar": { label: "AI Sidecar Slot", rhythmBonus: 1, note: "Small-batch endpoint for tuned model" },
-    combo: { label: "VM + AI Sidecar", rhythmBonus: 1, note: "Cozy starter box paired with model slot" }
+    combo: { label: "VM + AI Sidecar", rhythmBonus: 1, note: "Cozy starter box paired with model slot" },
+    resolvo: { label: "Resolvo Cloud Partner", rhythmBonus: 1, note: "Big VPS, LXC containers, dedicated bare-metal, colocation & web hosting via resolvocloud.com (99.9% SLA, UK & Norway)" }
   };
 
   const COLLAB_META = {
@@ -1060,14 +1062,20 @@
       });
     });
 
-    // Quick-select buttons from side VM cards
+    // Quick-select buttons from side VM & partner cards
     $$("[data-add-vm]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.vm = btn.dataset.addVm;
         syncBuilderUI();
         saveDraft();
         scrollToSection("#negotiate");
-        showToast(`Selected "${VM_META[state.vm].label}" on the side`, "cloud");
+        const isPartner = state.vm === "resolvo";
+        showToast(
+          isPartner
+            ? `Paired with "${VM_META[state.vm].label}" for big partner scale`
+            : `Selected "${VM_META[state.vm].label}" on the side`,
+          isPartner ? "handshake" : "cloud"
+        );
       });
     });
 

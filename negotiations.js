@@ -46,6 +46,13 @@
       effort: "1–3 days",
       deliverables: "Audit memo, prioritized fix checklist & live handoff session",
       lever: "Depth of hands-on fixes vs. guidance"
+    },
+    reach: {
+      label: "REACH Plus AI Setup (SignalREACH)",
+      short: "REACH Plus AI",
+      effort: "0.5–2 days",
+      deliverables: "SignalREACH workspace & endpoint wiring (Qwen4 35B A3B, Nemotron Cascade 3 30B A3B, BGE-M3, Reranker v2 M3 & D3.1 Nano) + MCP add-ons (CAD $25/mo tax-in unlimited)",
+      lever: "Number of apps, RAG indexes & MCP tools wired"
     }
   };
 
@@ -73,7 +80,12 @@
     combo: {
       label: "VM + AI Sidecar",
       fit: "Cozy starter pairing: app/harness engine runs beside a modest tuned-model endpoint under one roof.",
-      limit: "Limited slot availability; scale-out path stays BYO-cloud ready."
+      limit: "Limited slot availability; scale-out path stays BYO-cloud or Resolvo Cloud partner ready."
+    },
+    resolvo: {
+      label: "Resolvo Cloud Partner",
+      fit: "Big enterprise-grade partner infrastructure via resolvocloud.com — AMD EPYC/NVMe Private Cloud VPS, instant LXC Containers, Dedicated Bare-Metal, Colocation, cPanel Web Hosting, Domains & Tailored Websites (99.9% uptime SLA, UK & Norway datacenters, 24/7 direct-to-engineer support).",
+      limit: "Hosted on our partner Resolvo Cloud; PetPigFarm builds, configures, and integrates your custom AI models, engines & workflows on top with zero lock-in."
     }
   };
 
@@ -161,7 +173,7 @@
   function computeRhythm(rec) {
     const base = COLLAB_META[rec.collab]?.rhythm || "1–2 weeks";
     if (rec.collab === "retainer") return base;
-    const count = (rec.services?.length || 0) + (["ai-sidecar", "combo"].includes(rec.vm) ? 1 : 0);
+    const count = (rec.services?.length || 0) + (["ai-sidecar", "combo", "resolvo"].includes(rec.vm) ? 1 : 0);
     if (rec.collab === "experiment") return count >= 3 ? "1–2 weeks" : "Few days–1 wk";
     if (count >= 4) return "2–4 weeks";
     return base;
@@ -260,11 +272,17 @@
     if (rec.services.includes("harness")) {
       notes.push("AI harness engine selected: document allowed tools, timeout/retry limits, and human fallback thresholds up front.");
     }
+    if (rec.services.includes("reach")) {
+      notes.push("REACH Plus AI selected (signalreach.ca — CAD $25/mo tax-in, unlimited included models): confirm REACH account/trial status, preferred models (qwen4-35b-petpig, nemotron-cascade-3-30b-a3b, bge-m3, bge-reranker-v2-m3, d3-nano), and MCP servers to enable.");
+    }
     if (["ai-sidecar", "combo"].includes(rec.vm)) {
       notes.push("Sidecar AI hosting is intentionally modest/slot-based — confirm expected peak traffic and keep BYO-cloud export path ready.");
     }
     if (["sandbox", "modest"].includes(rec.vm)) {
-      notes.push("Confirm backup cadence and simple migration plan if the app outgrows a modest PetPigFarm VM.");
+      notes.push("Confirm backup cadence and clean migration path (BYO cloud or partner Resolvo Cloud) if the app outgrows a modest PetPigFarm VM.");
+    }
+    if (rec.vm === "resolvo") {
+      notes.push("Resolvo Cloud Partner selected: confirm target tier (Private Cloud VPS, LXC Containers, Dedicated Bare-Metal, Colocation, or cPanel/Domains), preferred region (UK or Norway), and direct partner account handoff.");
     }
     if (rec.services.length >= 4) {
       notes.push("High track count (4+ tracks combined): consider phasing delivery into Milestone 1 (core engine) + Milestone 2 (polish/extras).");
@@ -664,7 +682,7 @@
       "",
       "## Recommended Next Steps",
       "1. Confirm requester contact, success criteria, and milestone order.",
-      "2. Lock model/engine mix, data readiness, and BYO vs. side-VM hosting choice.",
+      "2. Lock model/engine mix, data readiness, and hosting choice (BYO, modest PetPigFarm side VM, or Resolvo Cloud partner).",
       "3. Approve asking price / trade-offs and schedule kickoff check-in.",
       "4. Keep portable configs, repos, and adapter weights documented from day one.",
       "",
@@ -787,7 +805,7 @@
           <ol class="report-list">
             <li>Confirm contact details, success criteria &amp; milestone order.</li>
             <li>Lock the model/engine mix and data readiness checklist.</li>
-            <li>Confirm BYO-cloud vs. modest side-VM hosting arrangement.</li>
+            <li>Confirm BYO-cloud, modest side-VM, or Resolvo Cloud partner hosting arrangement.</li>
             <li>Approve final price/trade-offs and start Milestone 1.</li>
           </ol>
         </div>
